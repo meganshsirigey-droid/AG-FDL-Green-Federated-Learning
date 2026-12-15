@@ -1,0 +1,5 @@
+# Baseline: standard FedAvg (random selection, plain averaging, no compression)
+name: E1_fedavg
+scheduler: {name: random}
+aggregation: {name: fedavg}
+compression: {method: none}

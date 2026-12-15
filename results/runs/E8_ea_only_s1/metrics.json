@@ -1,0 +1,167 @@
+{
+  "name": "E8_ea_only",
+  "seed": 1,
+  "final_accuracy": 66.81,
+  "best_accuracy": 68.18,
+  "final_accuracy_last3": 66.93,
+  "total_kwh": 0.04959463822222222,
+  "total_co2_g": 8.337485093811908,
+  "total_mb": 1308.2351999999996,
+  "compute_kwh": 0.010347582222222223,
+  "comm_kwh": 0.03924705599999997,
+  "mean_ci_selected": 174.11013333333338,
+  "jain_index": 0.9457755359394704,
+  "clients_never_selected": 0,
+  "target_accuracy": 50.0,
+  "rounds_to_target": 9,
+  "co2_to_target_g": 1.4812877201816887,
+  "sim_time_s": 2648.5760000000005,
+  "num_params": 545098,
+  "start_utc": "2020-06-11 00:00:00+00:00",
+  "wall_seconds": 402.44845056533813,
+  "git": "unknown",
+  "participation": [
+    17,
+    14,
+    22,
+    17,
+    11,
+    14,
+    21,
+    18,
+    7,
+    10,
+    12,
+    14,
+    14,
+    17,
+    13,
+    15,
+    19,
+    14,
+    13,
+    18
+  ],
+  "clients": [
+    {
+      "cid": 0,
+      "region": "california",
+      "device": "laptop",
+      "num_samples": 3289
+    },
+    {
+      "cid": 1,
+      "region": "germany",
+      "device": "laptop",
+      "num_samples": 3517
+    },
+    {
+      "cid": 2,
+      "region": "france",
+      "device": "raspberry_pi",
+      "num_samples": 4485
+    },
+    {
+      "cid": 3,
+      "region": "great_britain",
+      "device": "laptop",
+      "num_samples": 1870
+    },
+    {
+      "cid": 4,
+      "region": "great_britain",
+      "device": "laptop",
+      "num_samples": 3251
+    },
+    {
+      "cid": 5,
+      "region": "germany",
+      "device": "smartphone",
+      "num_samples": 2428
+    },
+    {
+      "cid": 6,
+      "region": "france",
+      "device": "smartphone",
+      "num_samples": 1061
+    },
+    {
+      "cid": 7,
+      "region": "france",
+      "device": "gpu_server",
+      "num_samples": 2357
+    },
+    {
+      "cid": 8,
+      "region": "germany",
+      "device": "jetson_edge",
+      "num_samples": 307
+    },
+    {
+      "cid": 9,
+      "region": "france",
+      "device": "smartphone",
+      "num_samples": 2790
+    },
+    {
+      "cid": 10,
+      "region": "germany",
+      "device": "jetson_edge",
+      "num_samples": 3489
+    },
+    {
+      "cid": 11,
+      "region": "germany",
+      "device": "gpu_server",
+      "num_samples": 2502
+    },
+    {
+      "cid": 12,
+      "region": "great_britain",
+      "device": "jetson_edge",
+      "num_samples": 2895
+    },
+    {
+      "cid": 13,
+      "region": "france",
+      "device": "raspberry_pi",
+      "num_samples": 5366
+    },
+    {
+      "cid": 14,
+      "region": "california",
+      "device": "gpu_server",
+      "num_samples": 3191
+    },
+    {
+      "cid": 15,
+      "region": "great_britain",
+      "device": "gpu_server",
+      "num_samples": 2445
+    },
+    {
+      "cid": 16,
+      "region": "california",
+      "device": "raspberry_pi",
+      "num_samples": 2203
+    },
+    {
+      "cid": 17,
+      "region": "great_britain",
+      "device": "smartphone",
+      "num_samples": 1554
+    },
+    {
+      "cid": 18,
+      "region": "california",
+      "device": "jetson_edge",
+      "num_samples": 569
+    },
+    {
+      "cid": 19,
+      "region": "california",
+      "device": "raspberry_pi",
+      "num_samples": 431
+    }
+  ]
+}

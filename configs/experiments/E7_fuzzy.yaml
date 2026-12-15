@@ -1,0 +1,5 @@
+# Fuzzy-logic scheduling only (compare directly with E2 greedy)
+name: E7_fuzzy
+scheduler: {name: fuzzy}
+aggregation: {name: fedavg}
+compression: {method: none}

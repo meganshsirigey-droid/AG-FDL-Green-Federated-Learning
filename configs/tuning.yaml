@@ -1,0 +1,8 @@
+# Tuning config: same structure as the full experiments (20 clients, K=5, 60 rounds),
+# 40% of the training data, evaluated on a VALIDATION split held out from training data.
+# The test set is never used to choose hyper-parameters.
+name: tuning
+data:
+  train_fraction: 0.4
+  eval_split: val
+  val_size: 4000

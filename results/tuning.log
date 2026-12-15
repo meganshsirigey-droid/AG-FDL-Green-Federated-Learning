@@ -1,0 +1,50 @@
+baseline     fedavg                   s10  val_acc=57.45  CO2=8.69  Jain=0.948
+baseline     fedavg                   s11  val_acc=56.83  CO2=12.27  Jain=0.943
+greedy       greedy_ms10_cd0          s10  val_acc=51.48  CO2=4.73  Jain=0.445
+greedy       greedy_ms10_cd0          s11  val_acc=54.35  CO2=6.54  Jain=0.445
+greedy       greedy_ms10_cd1          s10  val_acc=55.44  CO2=6.07  Jain=0.713
+greedy       greedy_ms10_cd1          s11  val_acc=56.67  CO2=8.27  Jain=0.711
+greedy       greedy_ms10_cd2          s10  val_acc=59.48  CO2=7.09  Jain=0.887
+greedy       greedy_ms10_cd2          s11  val_acc=55.92  CO2=10.20  Jain=0.891
+greedy       greedy_ms10_cd3          s10  val_acc=57.33  CO2=8.65  Jain=0.993
+greedy       greedy_ms10_cd3          s11  val_acc=55.38  CO2=11.46  Jain=0.993
+greedy       greedy_ms6_cd1           s10  val_acc=56.37  CO2=7.35  Jain=0.881
+greedy       greedy_ms6_cd1           s11  val_acc=59.26  CO2=9.45  Jain=0.813
+greedy       greedy_ms6_cd2           s10  val_acc=56.12  CO2=7.41  Jain=0.898
+greedy       greedy_ms6_cd2           s11  val_acc=54.23  CO2=10.28  Jain=0.930
+fuzzy        fuzzy_ss0.75             s10  val_acc=54.68  CO2=7.03  Jain=0.821
+fuzzy        fuzzy_ss0.75             s11  val_acc=55.21  CO2=9.20  Jain=0.775
+fuzzy        fuzzy_ss1.0              s10  val_acc=57.59  CO2=6.53  Jain=0.744
+fuzzy        fuzzy_ss1.0              s11  val_acc=57.24  CO2=8.79  Jain=0.709
+fuzzy        fuzzy_ss1.5              s10  val_acc=56.27  CO2=5.54  Jain=0.565
+fuzzy        fuzzy_ss1.5              s11  val_acc=54.63  CO2=7.15  Jain=0.498
+fuzzy        fuzzy_ss2.0              s10  val_acc=52.80  CO2=4.83  Jain=0.447
+fuzzy        fuzzy_ss2.0              s11  val_acc=52.45  CO2=6.15  Jain=0.399
+aggregation  ea_gmin0.3_b0.5_wl1      s10  val_acc=46.29  CO2=8.25  Jain=0.948
+aggregation  ea_gmin0.3_b0.5_wl1      s11  val_acc=54.23  CO2=11.79  Jain=0.943
+aggregation  ea_gmin0.5_b0.5_wl1      s10  val_acc=49.43  CO2=8.36  Jain=0.948
+aggregation  ea_gmin0.5_b0.5_wl1      s11  val_acc=55.86  CO2=11.90  Jain=0.943
+aggregation  ea_gmin0.7_b0.5_wl1      s10  val_acc=53.68  CO2=8.49  Jain=0.948
+aggregation  ea_gmin0.7_b0.5_wl1      s11  val_acc=57.30  CO2=12.04  Jain=0.943
+aggregation  ea_gmin0.5_b0.0_wl1      s10  val_acc=50.94  CO2=8.36  Jain=0.948
+aggregation  ea_gmin0.5_b0.0_wl1      s11  val_acc=55.82  CO2=11.90  Jain=0.943
+aggregation  ea_gmin1.0_b0.5_wl0      s10  val_acc=57.45  CO2=8.69  Jain=0.948
+aggregation  ea_gmin1.0_b0.5_wl0      s11  val_acc=56.83  CO2=12.27  Jain=0.943
+                     val_acc   co2_g    kwh   jain  mean_ci  co2_change_pct  acc_change_pts
+name                                                                                       
+fuzzy_ss2.0           52.625   5.488  0.042  0.423  130.094         -47.643          -4.517
+greedy_ms10_cd0       52.912   5.632  0.043  0.445  132.321         -46.274          -4.229
+fuzzy_ss1.5           55.450   6.345  0.042  0.532  149.915         -39.469          -1.692
+greedy_ms10_cd1       56.054   7.170  0.042  0.712  168.996         -31.599          -1.088
+fuzzy_ss1.0           57.417   7.659  0.042  0.727  180.290         -26.937           0.275
+fuzzy_ss0.75          54.946   8.117  0.042  0.798  190.756         -22.560          -2.196
+greedy_ms6_cd1        57.812   8.400  0.042  0.847  197.271         -19.859           0.671
+greedy_ms10_cd2       57.696   8.643  0.043  0.889  202.741         -17.541           0.554
+greedy_ms6_cd2        55.175   8.843  0.043  0.914  207.390         -15.638          -1.967
+ea_gmin0.3_b0.5_wl1   50.262  10.019  0.041  0.946  245.369          -4.423          -6.879
+greedy_ms10_cd3       56.354  10.058  0.043  0.993  235.175          -4.050          -0.787
+ea_gmin0.5_b0.0_wl1   53.379  10.133  0.042  0.946  245.369          -3.331          -3.763
+ea_gmin0.5_b0.5_wl1   52.646  10.133  0.042  0.946  245.369          -3.331          -4.496
+ea_gmin0.7_b0.5_wl1   55.492  10.266  0.042  0.946  245.369          -2.059          -1.650
+ea_gmin1.0_b0.5_wl0   57.142  10.482  0.043  0.946  245.369           0.000           0.000
+fedavg                57.142  10.482  0.043  0.946  245.369           0.000           0.000

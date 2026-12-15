@@ -1,0 +1,80 @@
+name: E10_ga_fuzzy
+num_threads: 2
+eval_every: 10
+target_accuracy: 70.0
+data:
+  dir: data/femnist
+  partition: dirichlet
+  dirichlet_alpha: 0.5
+  train_fraction: 1.0
+  test_fraction: 1.0
+  dataset: femnist
+model:
+  name: small_cnn
+fl:
+  num_clients: 20
+  clients_per_round: 10
+  rounds: 200
+  local_epochs: 1.0
+  available_per_round: 100
+train:
+  batch_size: 32
+  lr: 0.02
+  momentum: 0.9
+  weight_decay: 0.0005
+carbon:
+  dir: data/carbon
+  regions:
+  - california
+  - france
+  - great_britain
+  - germany
+  hours_per_round: 1
+energy:
+  sec_per_sample_ref: 0.0014
+  comm_kwh_per_mb: 3.0e-05
+  devices:
+    raspberry_pi:
+      power_w: 6.0
+      speed_factor: 8.0
+    smartphone:
+      power_w: 4.0
+      speed_factor: 3.0
+    laptop:
+      power_w: 40.0
+      speed_factor: 1.0
+    jetson_edge:
+      power_w: 15.0
+      speed_factor: 0.5
+    gpu_server:
+      power_w: 250.0
+      speed_factor: 0.1
+scheduler:
+  name: fuzzy
+  max_staleness: 10
+  cooldown: 1
+  staleness_scale: 0.4
+  mf_params:
+    carbon:
+    - 195.149
+    - 302.866
+    energy:
+    - 0.5
+    - 0.9
+    staleness:
+    - 3.026
+    - 11.981
+aggregation:
+  name: fedavg
+  adaptive_workload: true
+  g_min: 0.7
+  a: 1.0
+  b: 0.5
+  w_min_ratio: 0.25
+  w_max_ratio: 4.0
+  server_lr: 1.0
+compression:
+  method: none
+  topk_ratio: 0.1
+  error_feedback: true
+seed: 1

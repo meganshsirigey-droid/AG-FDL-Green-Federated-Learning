@@ -1,0 +1,12 @@
+# Quick / demo config: small and fast (about 1-2 minutes on a laptop).
+# Use it as an override on top of base.yaml:
+#   python experiments/run.py --exp configs/experiments/E6_full_fuzzy.yaml --quick
+name: quick
+data:
+  train_fraction: 0.3
+  test_fraction: 0.3
+fl:
+  num_clients: 12
+  clients_per_round: 4
+  rounds: 24
+target_accuracy: 35.0

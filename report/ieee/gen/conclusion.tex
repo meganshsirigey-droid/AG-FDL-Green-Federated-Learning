@@ -1,0 +1,15 @@
+AG-FDL shows that the server's choice of \emph{which clients train when} is a strong lever
+for the carbon footprint of federated learning. Driven by real 2020 grid traces, a
+hierarchical fuzzy scheduler with 18 readable rules combined with update compression cut
+modeled \cotwo{} emissions by 51\% on CIFAR-10 and by 79\% on FEMNIST, and data sent by 44\%,
+for 1.1 and 0.2 accuracy points respectively. Energy-adaptive aggregation did not pay off in
+either setting. A genetic algorithm that tunes the fuzzy membership functions on validation
+data improved the CIFAR-10 test trade-off by ten points of \cotwo{} saving, but its absolute
+thresholds did not transfer to the larger client population of FEMNIST. Future work includes a
+carbon-forecast input that defers training to cleaner hours, relative (percentile-based)
+membership functions and a multi-objective GA that treats fairness explicitly, energy
+measurements on real devices, compressing the server's download as well, and making the
+scheduler's interpretability explicit: logging the firing rules behind every selection as a
+per-round explanation, adding interpretability constraints (e.g.\ distinguishable, limited-overlap
+fuzzy sets) to the GA, and evaluating how well operators understand and trust the decisions
+compared with black-box selectors.

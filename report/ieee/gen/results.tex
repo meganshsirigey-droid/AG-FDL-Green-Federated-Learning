@@ -1,0 +1,86 @@
+\input{gen/table_cifar10.tex}
+
+\subsection{CIFAR-10: what each component contributes}
+Table~\ref{tab:cifar} lists every configuration and Fig.~\ref{fig:ablation} shows the same
+numbers as changes relative to FedAvg. Every \cotwo{} figure is the model of
+Section~\ref{sec:energy} applied to real 2020 grid traces; nothing was metered on hardware.
+
+\textbf{Scheduling.} Both carbon-aware schedulers keep the amount of computation almost
+unchanged (energy $-3.5\%$) but move it to cleaner grids: the mean carbon intensity of the
+selected clients falls from 222 to 156 (greedy) and 170\,gCO\textsubscript{2}/kWh (fuzzy).
+Greedy scheduling saves 33.0\% \cotwo{} for a 0.89-point accuracy loss; the hand-designed fuzzy
+scheduler saves less (25.3\%) but loses only 0.40 points and treats clients more evenly (Jain
+0.77 vs.\ 0.72), because its staleness rules let a waiting client in before a hard timeout.
+
+\textbf{Aggregation and compression.} Energy-adaptive aggregation alone saves only 6.3\%:
+it changes how updates are weighted, not where they are computed, so its main value is as a
+complement. Compression (top-$k$ 10\% + int8 with error feedback) cuts transferred data by
+43.7\% and \cotwo{} by 33.6\% at a cost of 1.02 points, since communication is a large part of
+each round's energy in our model.
+
+\textbf{Combinations.} The savings add up roughly multiplicatively: the full system reaches
+$-59.3\%$ (greedy) and $-55.3\%$ (fuzzy) \cotwo{}, but loses 2.7 and 2.1 points. Removing
+energy-adaptive aggregation from the fuzzy variant gives back one point of accuracy for four
+points of \cotwo{} ($-51.1\%$, $-1.10$\,pts), which is why we recommend \emph{fuzzy scheduling
++ compression}. Fig.~\ref{fig:acc_co2} plots accuracy against cumulative emissions: every
+carbon-aware curve lies to the left of FedAvg for the whole run, i.e.\ it reaches each accuracy
+level with less \cotwo{}, not only at the end.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{acc_vs_co2}
+\caption{Test accuracy against cumulative \cotwo{} on CIFAR-10 (seed 0). Curves further to
+the left reach the same accuracy with fewer emissions.}
+\label{fig:acc_co2}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{ablation}
+\caption{Ablation on CIFAR-10: change in \cotwo{}, transferred data and accuracy relative to
+FedAvg (mean over three seeds).}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Genetic tuning of the fuzzy scheduler}
+The GA needed 34 full FL runs on the validation split (about 4 hours on two CPU cores).
+Fig.~\ref{fig:ga_search} shows the search: the best fitness rose from 25.7 in the initial
+population to 32.7 after the first generation. The two-seed re-evaluation mattered. The
+individual with the best single-seed fitness saved 39.1\% \cotwo{} but lost 3.3 accuracy
+points on average over both seeds, so it was rejected; the selected individual saved 38.6\%
+for a 1.46-point drop (fitness 33.9 vs.\ 28.2 for the hand-designed system under the same
+protocol).
+
+Fig.~\ref{fig:ga_mf} compares the tuned membership functions with the hand-designed ones.
+The GA widened ``clean'' from about 100 to about 195\,gCO\textsubscript{2}/kWh, narrowed
+``medium'' to the band around 250, and moved the start of ``stale'' from 8 to about 12
+rounds. In words: \emph{treat any grid below about 200 as clean, and let clients wait longer
+before fairness overrides carbon}. The rule base was not changed, so the tuned system is
+still read the same way as the original.
+
+On the CIFAR-10 \emph{test} set, which the GA never saw, the result carries over
+(Table~\ref{tab:cifar}). GA-tuned fuzzy scheduling saves 35.5\% \cotwo{} for a 0.72-point
+loss, against 25.3\% / 0.40 for the hand-designed scheduler: ten more points of saving for
+0.3 points of accuracy. With compression it reaches $-58.0\%$ \cotwo{} at $-1.67$ points, close to
+the full greedy system's saving with a smaller accuracy loss and the lowest spread across
+seeds ($\pm0.5$\,g). The price is fairness: the Jain index drops from 0.77 to 0.68, because the
+tuned system waits longer before it brings in clients on dirty grids.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ga_search}
+\caption{GA search on the validation split. Left: best and mean fitness per generation, with
+the hand-designed system for reference. Right: every evaluated individual; $\star$ marks
+the selected individual and $\diamond$ the hand-designed system.}
+\label{fig:ga_search}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{ga_membership}
+\caption{Carbon-intensity and staleness membership functions: GA-tuned (solid) and
+hand-designed (dashed, in the same two-breakpoint encoding).}
+\label{fig:ga_mf}
+\end{figure}
+
+\input{gen/results_femnist.tex}

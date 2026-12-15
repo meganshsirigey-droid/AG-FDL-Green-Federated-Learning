@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{CIFAR-10 results (test set, mean $\pm$ std over 3 seeds; $\Delta$ relative to FedAvg; CI = mean carbon intensity of selected clients in gCO\textsubscript{2}/kWh).}
+\label{tab:cifar}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Configuration & Accuracy (\%) & $\Delta$acc & Energy (kWh) & \cotwo{} (g) & $\Delta$\cotwo{} & Comm.\ (MB) & Mean CI & Jain \\
+\midrule
+FedAvg (baseline) & 67.72 $\pm$ 1.12 & 0.00 & 0.0511 & 11.35 $\pm$ 2.92 & 0.0\% & 1,308 & 222 & 0.94 \\
+\midrule
+Fuzzy scheduling & 67.31 $\pm$ 0.78 & -0.40 & 0.0493 & 8.48 $\pm$ 1.77 & -25.3\% & 1,308 & 170 & 0.77 \\
+GA-fuzzy scheduling & 67.00 $\pm$ 0.93 & -0.72 & 0.0486 & 7.32 $\pm$ 0.80 & -35.5\% & 1,308 & 148 & 0.68 \\
+Greedy scheduling & 66.82 $\pm$ 0.77 & -0.89 & 0.0493 & 7.60 $\pm$ 1.85 & -33.0\% & 1,308 & 156 & 0.72 \\
+Energy-adaptive aggr. & 67.12 $\pm$ 1.42 & -0.59 & 0.0482 & 10.64 $\pm$ 2.73 & -6.3\% & 1,308 & 222 & 0.94 \\
+\midrule
+Compression & 66.69 $\pm$ 0.93 & -1.02 & 0.0339 & 7.54 $\pm$ 1.95 & -33.6\% & 736 & 222 & 0.94 \\
+Greedy + energy-adaptive & 65.32 $\pm$ 0.29 & -2.39 & 0.0470 & 7.22 $\pm$ 1.75 & -36.4\% & 1,308 & 156 & 0.72 \\
+Full AG-FDL (greedy) & 64.98 $\pm$ 1.87 & -2.74 & 0.0298 & 4.62 $\pm$ 1.12 & -59.3\% & 736 & 158 & 0.72 \\
+Full AG-FDL (fuzzy) & 65.61 $\pm$ 1.61 & -2.10 & 0.0298 & 5.07 $\pm$ 1.07 & -55.3\% & 736 & 170 & 0.77 \\
+\textbf{Fuzzy + compression} & 66.62 $\pm$ 0.71 & -1.10 & 0.0321 & 5.56 $\pm$ 1.19 & -51.1\% & 736 & 170 & 0.77 \\
+\textbf{GA-fuzzy + compression} & 66.05 $\pm$ 0.26 & -1.67 & 0.0314 & 4.77 $\pm$ 0.53 & -58.0\% & 736 & 148 & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table*}

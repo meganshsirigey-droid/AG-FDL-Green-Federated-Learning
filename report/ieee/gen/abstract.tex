@@ -1,0 +1,15 @@
+The carbon footprint of training a model depends on where and when its electricity is drawn.
+Federated learning (FL) trains on many devices that sit on different power grids, yet standard
+FedAvg picks devices at random. We present AG-FDL, a carbon-aware FL framework that combines
+(i)~carbon-aware client scheduling with fairness constraints, (ii)~a hierarchical two-stage
+Mamdani fuzzy scheduler (18 rules) over grid carbon intensity, device energy and waiting time,
+(iii)~energy-adaptive aggregation and (iv)~top-$k$ sparsification with 8-bit quantization and
+error feedback. As an extension, a genetic algorithm tunes the fuzzy membership functions on a
+validation split while keeping the rules readable. Using real hourly 2020 carbon-intensity traces
+of four grids and an explicit energy model, we evaluate eleven configurations with three seeds on
+CIFAR-10 (20 clients) and FEMNIST (3,597 writers, 100 online per round). Fuzzy scheduling with
+compression reduces modeled \cotwo{} emissions by 51\% on CIFAR-10 and 79\% on FEMNIST, and
+transferred data by 44\%, at an accuracy cost of 1.1 and 0.2 points. The GA-tuned scheduler
+saves 35.5\% instead of 25.3\% on CIFAR-10 for 0.3 additional points, but its absolute
+thresholds do not transfer to FEMNIST. Energy-adaptive aggregation consistently costs accuracy
+for little saving. All hyper-parameters were chosen on validation data.

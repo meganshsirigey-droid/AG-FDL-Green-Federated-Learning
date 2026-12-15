@@ -1,0 +1,5 @@
+# + carbon-aware greedy scheduling (with fairness constraint)
+name: E2_greedy
+scheduler: {name: greedy}
+aggregation: {name: fedavg}
+compression: {method: none}

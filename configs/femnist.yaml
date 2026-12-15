@@ -1,0 +1,22 @@
+# FEMNIST (LEAF): the larger, naturally federated dataset.
+# 814,277 handwritten characters, 62 classes, 3,597 writers. Each writer is one client.
+# Cross-device setting: 100 random clients are online each round; the server selects K = 10.
+# Applied on top of base.yaml:  python experiments/run_all.py --dataset femnist
+name: femnist
+eval_every: 10
+target_accuracy: 70.0
+data:
+  dataset: femnist
+  dir: data/femnist            # femnist.npz, built by experiments/prepare_femnist.py
+fl:
+  clients_per_round: 10        # K
+  available_per_round: 100     # clients online each round
+  rounds: 200
+  local_epochs: 1.0
+energy:
+  # The FEMNIST CNN needs ~0.69x the multiply-adds per sample of the CIFAR CNN (28x28x1 vs 32x32x3).
+  sec_per_sample_ref: 0.0014
+scheduler:
+  # Selection ratio K/available = 0.10 (CIFAR: 5/20 = 0.25), so clients wait ~2.5x longer between
+  # selections; the fuzzy staleness terms are scaled by 0.25/0.10 -> 1/2.5 = 0.4 to keep their meaning.
+  staleness_scale: 0.4

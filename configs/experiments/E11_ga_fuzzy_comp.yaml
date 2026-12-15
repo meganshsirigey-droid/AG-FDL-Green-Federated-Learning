@@ -1,0 +1,12 @@
+# GA-tuned fuzzy scheduling + compression. Membership functions evolved by experiments/ga_tune.py (validation split).
+# The 18 rules are unchanged; only the numeric meaning of clean/dirty, efficient/hungry and
+# fresh/stale was evolved. Values copied from results/ga/ga_summary.json ("best").
+name: E11_ga_fuzzy_comp
+scheduler:
+  name: fuzzy
+  mf_params:
+    carbon: [195.149, 302.866]
+    energy: [0.5, 0.9]
+    staleness: [3.026, 11.981]
+aggregation: {name: fedavg}
+compression: {method: topk_int8}

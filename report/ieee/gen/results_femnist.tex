@@ -1,0 +1,46 @@
+\input{gen/table_femnist.tex}
+
+\subsection{FEMNIST: a larger, cross-device setting}
+Table~\ref{tab:femnist} repeats the study on FEMNIST with 3,597 writers, using the
+settings tuned on CIFAR-10 without any re-tuning. Fig.~\ref{fig:femnist} shows accuracy
+against emissions.
+
+\textbf{The savings grow, the accuracy cost shrinks.} With 100 clients online each round,
+the scheduler has far more choice than with 20, and it can almost always fill a round with
+clients on the cleanest grid: the mean carbon intensity of selected clients drops from 241 to
+89\,gCO\textsubscript{2}/kWh. Hand-designed fuzzy scheduling alone saves 63.3\% \cotwo{} with
+no accuracy change ($80.87\%$ for both), and greedy scheduling saves 60.8\% ($-0.06$ points).
+Compression behaves exactly as on CIFAR-10 ($-43.7\%$ data, $-42.8\%$ \cotwo{}, $-0.29$ points),
+and energy-adaptive aggregation again saves almost nothing ($-0.5\%$) while costing 0.72
+points. The recommended fuzzy + compression configuration reaches \textbf{$-79.1\%$ \cotwo{}
+for $-0.21$ points}, within one standard deviation of FedAvg. To reach 70\% accuracy it emits
+3.4\,g instead of 10.0\,g.
+
+\textbf{Fairness.} With 2,000 selections spread over 3,597 writers, many clients are never
+chosen even by random selection (57\%). Carbon-aware scheduling raises this to 70\% and lowers
+the Jain index from 0.36 to 0.23: writers whose devices sit on dirty grids rarely contribute.
+Accuracy on the held-out characters of \emph{all} writers is unaffected, but this
+under-representation should be kept in mind.
+
+\textbf{GA-tuned sets do not transfer.} The GA-tuned scheduler saves only 37.6\% on
+FEMNIST, much less than the hand-designed one (63.3\%), while being slightly more accurate
+($+0.09$ points) and fairer (Jain 0.39, 55\% never selected). The cause is the widened
+``clean'' set. In our traces France is below 100\,gCO\textsubscript{2}/kWh in 99\% of hours
+and no other grid is, so the hand-designed sets almost always single out the French clients.
+With the GA's boundary near 195, a second grid is also fully ``clean'' in 53\% of hours and the
+scheduler cannot tell it from France. On CIFAR-10 this helps: only five clients are French,
+and the staleness rules regularly bring in other clients; the wider set then makes the
+scheduler prefer Great Britain or California over Germany for those slots. On FEMNIST about 25 French clients are online every round, more than enough to fill
+$K{=}10$, and treating a 190\,g grid like a 50\,g grid simply wastes \cotwo{}. The membership
+functions are absolute thresholds that were tuned for one client population; this is a
+limitation of the encoding rather than of the rules, and it motivates relative inputs
+(Section~\ref{sec:discussion}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{acc_vs_co2_femnist}
+\caption{FEMNIST: test accuracy against cumulative \cotwo{} (seed 0, evaluated every 10
+rounds).}
+\label{fig:femnist}
+\end{figure}
+

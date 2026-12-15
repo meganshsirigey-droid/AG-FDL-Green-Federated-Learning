@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/cifar/cifar-10-batches-py/
+data/cifar/*.tar.gz
+results/quick/
+.DS_Store
+.pytest_cache/
+
+# Large datasets (download with the commands in README)
+data/femnist/*.parquet
+data/femnist/*.npz
+data/cifar/
+
+# Local-only folders
+_to_delete/
+_transfer/
+.agents/
+
+# Personal presentation prep (not part of the code repo)
+*.pptx
+AG-FDL_Study_Guide.pdf
+AG-FDL_My_Questions_Answered.pdf
+AG-FDL_Speaker_Notes*.pdf
+AG-FDL_Project_Prompt.md
+AG-FDL_IEEE_paper_overleaf.zip
+report/qa_prep_draft.md
+report/slides_outline.md

@@ -1,0 +1,6 @@
+# Recommended AG-FDL configuration: fuzzy scheduling + compression, no energy-adaptive aggregation.
+# Chosen because validation tuning showed energy-adaptive aggregation costs accuracy for ~2-4% CO2.
+name: E9_fuzzy_comp
+scheduler: {name: fuzzy}
+aggregation: {name: fedavg}
+compression: {method: topk_int8}

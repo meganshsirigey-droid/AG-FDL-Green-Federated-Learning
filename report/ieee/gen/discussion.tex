@@ -1,0 +1,55 @@
+\textbf{Who trains matters more than how much.} On both datasets the large savings come from
+\emph{choosing} clients on clean grids and from sending less data. Energy-adaptive aggregation,
+which asks dirty clients to do less work, saves 6\% on CIFAR-10 and 0.5\% on FEMNIST but always
+costs accuracy, because compute is a minor part of the energy in our model (communication
+dominates) and shortened local training weakens the updates. The negative result held on the
+validation split as well as on both test sets.
+
+\textbf{Scale helps carbon-aware selection.} The same settings gave $-51\%$ \cotwo{} on
+CIFAR-10 and $-79\%$ on FEMNIST for the recommended configuration, while the accuracy cost fell
+from 1.1 to 0.2 points. With many clients online per round, the scheduler can fill each round
+from the cleanest grid and still draw from a large, diverse pool of data. Settings tuned only on
+CIFAR-10 carried over without re-tuning, except the staleness scale, which follows directly
+from the selection ratio.
+
+\textbf{Interpretability as a feature.} A key property of AG-FDL is that its client
+selection is (partially) interpretable. Learned black-box selectors, such as a neural network or
+a reinforcement-learning policy, give a ranking without a reason. In AG-FDL every decision can be
+traced to the fuzzy rules that fired and how strongly: for example, a client on a dirty grid was
+chosen because ``greenness is low AND staleness is stale $\rightarrow$ priority is high'' fired
+with high strength. The live dashboard shows these firing strengths for any input, so an operator
+can audit a decision, see which goal (carbon, energy or fairness) drove it, and adjust a
+threshold in plain words. The GA keeps this property because it only moves membership-function
+breakpoints and never changes the rule base. The interpretability is \emph{partial}: overlapping
+fuzzy sets, the two-stage hierarchy and centroid defuzzification mean that a final priority
+blends several rules, so an explanation names the rules that mattered most rather than a single
+rule; and the CNN being trained is not explained at all.
+
+\textbf{Interpretability and its limits.} Because the GA changes only membership functions,
+its result can be read: ``below about 200\,gCO\textsubscript{2}/kWh is clean, and a client
+becomes stale after about 12 rounds.'' The same readability exposes why the tuned sets did not
+transfer to FEMNIST: an absolute threshold that is right for 20 clients is too generous for 100
+online clients on the same four grids. Expressing carbon intensity \emph{relative} to the
+clients currently online (e.g.\ as a percentile), or tuning on a mix of deployment sizes, would
+make the learned sets portable. The GA also traded fairness for \cotwo{} on CIFAR-10, a
+trade-off the fitness function did not penalize.
+
+\textbf{Limitations.}
+(i)~Energy is \emph{modeled} from device power, a per-sample training time and a network
+energy intensity; it is not measured on hardware, so absolute grams are indicative while the
+relative comparisons between methods, which share the model, are the main result.
+(ii)~The scheduler knows the current hour's carbon intensity exactly; real deployments would
+use forecasts with error.
+(iii)~Four grids and one year (2020) of traces; clients are spread evenly across grids, which
+fixes how many ``clean'' clients exist.
+(iv)~Both models are small CNNs; for large models the compute share of energy grows, which may
+make energy-adaptive aggregation more useful.
+(v)~Fairness is measured by participation; with 3,597 writers, 70\% are never selected by the
+carbon-aware schedulers (57\% under random selection), and per-writer accuracy was not studied.
+(vi)~The GA used 34 full FL runs on one dataset with a small population; its search is
+coarse, and its result is a tuned instance, not an optimum.
+(vii)~Hand-designed rules and the recommended configuration were chosen by the author; the
+recommended configuration was added after the main sweep and is reported as such.
+(viii)~Interpretability is argued from the structure of the rule base and shown in the
+dashboard, but it is not measured (e.g.\ by a user study or by interpretability metrics of the
+fuzzy partitions).

@@ -1,0 +1,5 @@
+# Full AG-FDL with the fuzzy-logic scheduler (the computational-intelligence variant)
+name: E6_full_fuzzy
+scheduler: {name: fuzzy}
+aggregation: {name: energy_adaptive}
+compression: {method: topk_int8}

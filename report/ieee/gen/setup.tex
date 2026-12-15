@@ -1,0 +1,55 @@
+\begin{table}[t]
+\centering
+\caption{Experimental settings for the two datasets.}
+\label{tab:setup}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+ & CIFAR-10~\cite{krizhevsky2009cifar} & FEMNIST~\cite{caldas2018leaf} \\
+\midrule
+Images / classes & 60,000 / 10 & 814,277 / 62 \\
+Clients & 20 (Dirichlet $\alpha{=}0.5$) & 3,597 writers (natural) \\
+Online per round & all 20 & 100 (random) \\
+Selected $K$ & 5 & 10 \\
+Rounds & 60 & 200 \\
+Model & CNN, 545K params & CNN, 428K params \\
+Test set & 10,000 images & 10\% of each writer \\
+Fuzzy staleness scale & 1.0 & 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Datasets.} Table~\ref{tab:setup} summarizes both settings. CIFAR-10 is split across
+20 clients with a Dirichlet($\alpha{=}0.5$) label skew~\cite{hsu2019noniid}; all clients are
+always online, which resembles a small cross-silo deployment. FEMNIST~\cite{caldas2018leaf}
+is naturally federated: each of its 3,597 writers is one client, and 10\% of each writer's
+characters form the test set. It represents a \emph{cross-device} setting: in every round a
+random 100 clients are online (the same availability sequence is used for every method, so
+comparisons are paired) and the server selects $K{=}10$ of them. Because a client is then
+selected with probability $0.10$ rather than $0.25$ once online, it waits about 2.5$\times$
+longer, so the fuzzy staleness terms are scaled by $1/2.5 = 0.4$. Staleness is counted in
+rounds in which the client was online but not selected.
+
+\textbf{Training.} Both CNNs have two convolutional and two fully connected layers. Local
+training is one epoch of SGD (learning rate 0.02, momentum 0.9, weight decay
+$5{\cdot}10^{-4}$, batch 32). FEMNIST is evaluated every 10 rounds.
+
+\textbf{Configurations.} We compare eleven configurations: FedAvg (random selection); greedy or
+fuzzy scheduling alone; energy-adaptive aggregation alone; compression alone; greedy +
+energy-adaptive; the full system with greedy or fuzzy scheduling; fuzzy scheduling +
+compression (our recommendation, added after the main sweep because energy-adaptive
+aggregation cost accuracy on validation); and the GA-tuned fuzzy scheduler with and without
+compression. Each runs with three seeds (0--2), which also change the start day
+of the carbon traces.
+
+\textbf{Hyper-parameter selection.} Every tunable setting was chosen \emph{before} the final
+runs on a validation split (4,000 held-out CIFAR-10 training images, 40\% of the remaining
+training data, seeds 10--11); the test sets were never used for tuning. The rule was: the
+largest \cotwo{} saving whose validation accuracy stays within about 1--2 points of FedAvg.
+This selected a greedy cooldown of 1 round (max.\ staleness 10), a fuzzy staleness scale of
+1.0, and $g_{\min}{=}0.7$, $b{=}0.5$ for energy-adaptive aggregation. The genetic algorithm
+(Section~\ref{sec:ga}) uses the same validation protocol.
+
+\textbf{Metrics.} Test accuracy (mean of the last three evaluations), total energy, \cotwo{}
+and data transferred, the mean carbon intensity of the selected clients, and Jain's fairness
+index~\cite{jain1984fairness} over participation counts.

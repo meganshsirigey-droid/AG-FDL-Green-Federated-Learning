@@ -1,0 +1,239 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\graphicspath{{figures/}}
+\newcommand{\cotwo}{CO\textsubscript{2}}
+
+\begin{document}
+
+\title{Adaptive Green Federated Deep Learning (AG-FDL):\\ A Carbon-Aware Framework for Sustainable AI at the Edge}
+
+\author{\IEEEauthorblockN{Meghansh Siregey}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Georgia State University}\\
+Atlanta, GA, USA}
+}
+
+\maketitle
+
+\begin{abstract}
+\input{gen/abstract.tex}
+\end{abstract}
+
+\begin{IEEEkeywords}
+federated learning, green AI, carbon-aware computing, fuzzy logic, hierarchical fuzzy systems, genetic algorithms, client selection
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+Training deep learning models consumes a substantial amount of electricity, and the carbon
+footprint of that electricity depends on \emph{where} and \emph{when} it is drawn. In 2020,
+France's nuclear-heavy grid emitted on average about 56\,g\cotwo/kWh, Germany's coal-heavy grid
+about 313\,g\cotwo/kWh, and California's grid swung from about 54\,g at solar noon to more than
+400\,g at night~\cite{wiesner2021wait}. Federated learning (FL)~\cite{mcmahan2017fedavg}
+trains a shared model on many devices that keep their data local. Because these devices sit
+on different grids, FL offers an unusual degree of freedom: in every round, \emph{the server
+chooses which devices train}. Standard FedAvg makes this choice uniformly at random and
+is therefore blind to carbon.
+
+This paper presents \textbf{AG-FDL} (Adaptive Green Federated Deep Learning), a
+carbon-aware FL framework that combines four mechanisms: (i)~carbon-aware client scheduling
+with fairness constraints; (ii)~a \emph{hierarchical} two-stage Mamdani fuzzy
+scheduler~\cite{zadeh1965fuzzy,mamdani1975fuzzy,raju1991hierarchical} that turns grid carbon
+intensity, device energy and client waiting time into an interpretable selection priority;
+(iii)~energy-adaptive aggregation; and (iv)~top-$k$ sparsification with 8-bit quantization and
+error feedback. As an extension, a real-coded \textbf{genetic algorithm} tunes the fuzzy
+membership functions on a validation split, so that the framework draws on all three pillars
+of computational intelligence: fuzzy systems, neural networks and evolutionary computation.
+
+\textbf{Research question.} How much can \cotwo{} emissions, energy and communication of FL be
+reduced by carbon-aware scheduling, adaptive aggregation and compression, and what does this
+cost in accuracy and fairness?
+
+\textbf{Contributions.}
+\begin{itemize}
+\item An open, reproducible FL simulator with an explicit energy and carbon model, driven by
+\emph{real hourly 2020 carbon-intensity traces} of four grids~\cite{wiesner2021wait}, and
+evaluated on two datasets: CIFAR-10 (20 always-on clients) and FEMNIST (3,597 writers,
+cross-device setting with partial availability)~\cite{caldas2018leaf}.
+\item A hierarchical fuzzy scheduler (18 rules) whose decisions are explainable and whose
+priority is provably non-decreasing in waiting time (verified by unit tests).
+\item A genetic algorithm that tunes the scheduler's membership functions while keeping the
+rule base readable.
+\item A systematic ablation (11~configurations $\times$ 3~seeds per dataset) with all
+hyper-parameters tuned on a held-out validation split.
+\end{itemize}
+
+% =====================================================================
+\section{Background and Related Work}
+\textbf{Federated learning.} In each round, the server sends the global model $w$ to $K$
+selected clients, each runs local SGD and returns an update $\Delta_i$, and the server
+aggregates $w \leftarrow w + \sum_i p_i \Delta_i$ with $p_i \propto n_i$
+(FedAvg~\cite{mcmahan2017fedavg}). Real clients hold non-IID data~\cite{hsu2019noniid}, which
+is what makes client selection consequential: always selecting the same clients biases the model.
+
+\textbf{Carbon footprint of FL.} Qiu et al.~\cite{qiu2023carbon} quantify the carbon
+footprint of FL and show that communication can dominate. Yousefpour et
+al.~\cite{yousefpour2023green} study Green FL trade-offs at production scale.
+\textbf{Carbon-aware FL.} FedZero~\cite{wiesner2024fedzero} trains only on excess renewable
+energy using forecasts; CEFL~\cite{mehboob2023cefl} makes utility-based selection
+cost-aware with carbon as the cost; Arputharaj et al.~\cite{arputharaj2025green} jointly
+schedule clients and time slots. \textbf{Client selection} more generally considers resources
+(FedCS~\cite{nishio2019fedcs}) or statistical utility (Oort~\cite{lai2021oort}).
+\textbf{Fuzzy client selection} has been used in vehicular networks~\cite{cha2022fuzzy}, but not
+for carbon. \textbf{Genetic fuzzy systems} tune membership functions with evolutionary
+search~\cite{herrera1995tuning}. \textbf{Compression} with sparsification and error
+feedback~\cite{seide2014onebit,stich2018sparsified,karimireddy2019ef} reduces communication
+with little accuracy loss.
+
+\textbf{Positioning.} AG-FDL does not claim to be the first carbon-aware FL system. Its focus is
+(i)~an interpretable, rule-based (computational-intelligence) scheduler for the
+carbon--fairness trade-off, tuned by a genetic algorithm, and (ii)~a controlled ablation that
+separates the contribution of scheduling, aggregation and compression on two datasets.
+
+% =====================================================================
+\section{The AG-FDL Framework}
+\subsection{System model}
+Each client $i$ has a data partition, a grid \emph{region} (California, France, Great
+Britain or Germany) and a \emph{device type} (Raspberry Pi, smartphone, laptop, Jetson-class
+edge GPU, GPU server), assigned independently and evenly. One FL round is one simulated hour;
+client $i$ sees its region's real carbon intensity $\mathrm{CI}_i(t)$ for that
+hour~\cite{wiesner2021wait}. Each seed starts at midnight UTC on a different day of 2020.
+
+\subsection{Energy and carbon accounting}
+\label{sec:energy}
+For client $i$ in round $t$:
+\begin{align}
+E^{\mathrm{comp}}_i &= P_i \cdot n^{\mathrm{proc}}_i \cdot s_{\mathrm{ref}} \cdot \sigma_i \,/\, 3.6{\cdot}10^6 \;\; [\mathrm{kWh}],\\
+E^{\mathrm{comm}}_i &= \mathrm{MB}_i \cdot e_{\mathrm{net}}, \\
+\mathrm{CO_2}_i(t) &= \big(E^{\mathrm{comp}}_i + E^{\mathrm{comm}}_i\big)\cdot \mathrm{CI}_i(t),
+\end{align}
+with device power $P_i$ (4--250\,W), slow-down factor $\sigma_i$ (0.1--8$\times$),
+reference time per sample $s_{\mathrm{ref}}$ (2\,ms for the CIFAR CNN, 1.4\,ms for the FEMNIST
+CNN, scaled by multiply-adds) and network energy intensity $e_{\mathrm{net}}=0.03$\,kWh/GB.
+$\mathrm{MB}_i$ counts the dense model download plus the (possibly compressed) upload. Energy is
+modeled from the work done rather than measured, which keeps results reproducible and
+charges every method with the same model.
+
+\subsection{Carbon-aware greedy scheduler}
+Each round: (1)~clients waiting $\geq$\,\texttt{max\_staleness}\,=\,10 rounds are
+force-selected; (2)~clients selected in the last \texttt{cooldown}\,=\,1 round are skipped;
+(3)~the remaining slots go to the lowest expected \cotwo{} per update,
+$\mathrm{CI}_i(t)\cdot \mathbb{E}[E_i]$.
+
+\subsection{Hierarchical fuzzy scheduler}
+A flat three-input Mamdani system with three terms per input needs up to 27 rules. AG-FDL
+instead chains two 9-rule systems (Fig.~\ref{fig:fis}):
+\emph{Stage~1} maps carbon intensity and min--max normalized device energy to a
+\emph{greenness} score; \emph{Stage~2} maps greenness and \emph{staleness} (waiting time) to
+a selection \emph{priority}. Inference uses min for AND and implication, max for aggregation
+and centroid defuzzification; the $K$ clients with the highest priority are selected.
+Table~\ref{tab:rules} shows the stage-2 rule base. It is monotone by construction: a stale
+client on a dirty grid (\emph{high}) outranks a green client that has just trained
+(\emph{medium}), so green clients rotate and no client is starved.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, align=center, fill=white},
+  fis/.style={box, fill=black!80, text=white, minimum width=15mm},
+  >={Stealth[length=2mm]}]
+\node[box] (c) {carbon\\intensity};
+\node[box, below=of c] (e) {device\\energy};
+\node[fis, right=6mm of $(c)!0.5!(e)$] (s1) {Stage 1\\9 rules};
+\node[box, right=of s1] (g) {greenness};
+\node[box, below=of g] (s) {staleness};
+\node[fis, right=6mm of $(g)!0.5!(s)$] (s2) {Stage 2\\9 rules};
+\node[box, right=of s2, fill=green!12] (p) {priority};
+\draw[->] (c) -- (s1); \draw[->] (e) -- (s1); \draw[->] (s1) -- (g);
+\draw[->] (g) -- (s2); \draw[->] (s) -- (s2); \draw[->] (s2) -- (p);
+\end{tikzpicture}
+\caption{Hierarchical (two-stage) Mamdani fuzzy scheduler.}
+\label{fig:fis}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Stage-2 rule base: priority by greenness and staleness.}
+\label{tab:rules}
+\begin{tabular}{lccc}
+\toprule
+Greenness $\backslash$ staleness & fresh & waiting & stale \\
+\midrule
+high   & medium   & high   & very high \\
+medium & low      & medium & high \\
+low    & very low & low    & high \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Energy-adaptive aggregation}
+Green score $g_i=\mathrm{clip}(\min_j c_j / c_i,\, g_{\min},\, 1)$, where $c_i$ is the expected
+\cotwo{} of client $i$'s update. Client $i$ trains on a fraction $g_i$ of its local epoch and
+aggregation weights are $p_i \propto n^{\mathrm{proc}}_i\, g_i^{\,b}$, clipped to
+$[0.25, 4]\times$ the FedAvg weight. With $b=0$ and $g_{\min}=1$ this is exactly FedAvg.
+
+\subsection{Update compression}
+Each upload keeps the top 10\% of coordinates by magnitude, quantized to int8 (one scale per
+message) with int32 indices, about 8$\times$ smaller than dense float32. Error
+feedback~\cite{karimireddy2019ef} keeps the untransmitted remainder locally and adds it to the
+next update. The download stays dense.
+
+\subsection{Genetic tuning of the membership functions}
+\label{sec:ga}
+The rule base encodes expert knowledge, but the numeric meaning of its terms (what counts as a
+``clean'' grid or a ``stale'' client) was hand-chosen. We therefore encode each input variable
+by two breakpoints $p_1<p_2$ that define a three-term Ruspini partition~\cite{ruspini1969clustering}
+(low $=1$ below $p_1$, medium peaking at $(p_1{+}p_2)/2$, high $=1$ above $p_2$; memberships
+sum to one). The genome holds six genes: carbon $[c_1,c_2]$, energy $[e_1,e_2]$ and staleness
+$[s_1,s_2]$; rules and output sets stay fixed, so every individual remains a readable fuzzy
+system~\cite{herrera1995tuning}. The fitness of an individual is measured by a full FL run on
+the CIFAR-10 \emph{validation} split:
+\begin{equation}
+f = \Delta\mathrm{CO_2}\,[\%] - 10\cdot\max(0,\ \Delta\mathrm{acc} - 1),
+\end{equation}
+i.e. \cotwo{} saving relative to FedAvg counts fully while the accuracy drop $\Delta\mathrm{acc}$
+stays within one point. The GA uses a population of 8, 5~generations, binary tournament
+selection, BLX-0.3 crossover~\cite{eshelman1993blx}, Gaussian mutation (10\% of the gene range,
+$p=0.3$), two elites, and seeds the initial population with the hand-designed system. The three
+best distinct individuals are re-evaluated on a second seed and the best mean fitness is kept.
+
+% =====================================================================
+\section{Experimental Setup}
+\input{gen/setup.tex}
+
+% =====================================================================
+\section{Results}
+\input{gen/results.tex}
+
+% =====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+\input{gen/discussion.tex}
+
+% =====================================================================
+\section{Conclusion}
+\input{gen/conclusion.tex}
+
+\section*{Acknowledgment}
+The author thanks Dr.~Yanqing Zhang for guidance. Parts of the code, experiment scripts and
+text were drafted with the assistance of an AI assistant (Anthropic's Claude); all design
+decisions, experiments and results were reviewed by the author, and every number in this paper
+is produced by the project's scripts from the logged results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

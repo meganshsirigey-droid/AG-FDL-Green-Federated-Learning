@@ -1,0 +1,66 @@
+# AG-FDL base configuration (full experiments).
+# Experiment files in configs/experiments/ override only what they change.
+name: base
+num_threads: 2
+eval_every: 1
+target_accuracy: 50.0        # used for "rounds / CO2 to reach target accuracy"
+
+data:
+  dir: data/cifar             # contains cifar-10-batches-py/ or cifar-10-python.tar.gz
+  partition: dirichlet        # dirichlet (non-IID) | iid
+  dirichlet_alpha: 0.5        # smaller = more label skew
+  train_fraction: 1.0
+  test_fraction: 1.0
+
+model:
+  name: small_cnn
+
+fl:
+  num_clients: 20
+  clients_per_round: 5        # K
+  rounds: 60
+  local_epochs: 1.0
+
+train:
+  batch_size: 32
+  lr: 0.02
+  momentum: 0.9
+  weight_decay: 0.0005
+
+carbon:
+  dir: data/carbon
+  # Real 2020 hourly traces (Wiesner et al., Middleware 2021), all on UTC
+  regions: [california, france, great_britain, germany]
+  hours_per_round: 1          # each FL round = one simulated hour
+
+energy:
+  # ---- ASSUMPTIONS (documented in README / DECISIONS.md) ----
+  sec_per_sample_ref: 0.002   # training seconds per sample on the reference device (laptop CPU)
+  comm_kwh_per_mb: 0.00003    # 0.03 kWh/GB network energy intensity (mid-range literature estimate)
+  devices:                    # power while training (W), speed_factor (x slower than reference)
+    raspberry_pi:  {power_w: 6.0,   speed_factor: 8.0}
+    smartphone:    {power_w: 4.0,   speed_factor: 3.0}
+    laptop:        {power_w: 40.0,  speed_factor: 1.0}
+    jetson_edge:   {power_w: 15.0,  speed_factor: 0.5}
+    gpu_server:    {power_w: 250.0, speed_factor: 0.1}
+
+scheduler:
+  name: random                # random | greedy | fuzzy
+  max_staleness: 10           # greedy fairness: force-select clients idle this many rounds
+  cooldown: 1                 # greedy fairness: skip clients selected in the last N rounds (tuned on validation)
+  staleness_scale: 1.0        # fuzzy: staleness multiplier before stage 2 (tuned on validation)
+
+aggregation:
+  name: fedavg                # fedavg | energy_adaptive
+  adaptive_workload: true     # energy_adaptive: dirty clients do a fraction g of the local epoch
+  g_min: 0.7                  # minimum green score / work fraction (tuned on validation)
+  a: 1.0                      # weight exponent on samples processed
+  b: 0.5                      # weight exponent on green score
+  w_min_ratio: 0.25
+  w_max_ratio: 4.0
+  server_lr: 1.0
+
+compression:
+  method: none                # none | int8 | topk | topk_int8
+  topk_ratio: 0.1
+  error_feedback: true

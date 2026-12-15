@@ -1,0 +1,5 @@
+# + energy-adaptive aggregation (green-score weights + adaptive local workload)
+name: E3_greedy_ea
+scheduler: {name: greedy}
+aggregation: {name: energy_adaptive}
+compression: {method: none}

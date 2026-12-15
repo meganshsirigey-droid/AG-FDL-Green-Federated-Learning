@@ -1,0 +1,5 @@
+# Full AG-FDL with the greedy carbon-aware scheduler
+name: E5_full_greedy
+scheduler: {name: greedy}
+aggregation: {name: energy_adaptive}
+compression: {method: topk_int8}

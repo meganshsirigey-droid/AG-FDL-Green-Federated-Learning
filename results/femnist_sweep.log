@@ -1,0 +1,460 @@
+[1/9] E1_fedavg seed 0  (elapsed 0s)
+[E1_fedavg seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 59.00%  cumCO2=    3.39 g  cumkWh=0.0210  cumMB=   685.4  meanCI(sel)=142
+  round  40  acc= 71.67%  cumCO2=    6.25 g  cumkWh=0.0420  cumMB=  1370.7  meanCI(sel)=148
+  round  60  acc= 75.67%  cumCO2=   10.72 g  cumkWh=0.0630  cumMB=  2056.1  meanCI(sel)=285
+  round  80  acc= 77.11%  cumCO2=   16.13 g  cumkWh=0.0840  cumMB=  2741.4  meanCI(sel)=369
+  round 100  acc= 78.38%  cumCO2=   21.92 g  cumkWh=0.1051  cumMB=  3426.8  meanCI(sel)=297
+  round 120  acc= 78.40%  cumCO2=   27.92 g  cumkWh=0.1261  cumMB=  4112.2  meanCI(sel)=344
+  round 140  acc= 79.96%  cumCO2=   33.64 g  cumkWh=0.1472  cumMB=  4797.5  meanCI(sel)=231
+  round 160  acc= 80.50%  cumCO2=   38.60 g  cumkWh=0.1681  cumMB=  5482.9  meanCI(sel)=208
+  round 180  acc= 81.09%  cumCO2=   43.47 g  cumkWh=0.1891  cumMB=  6168.2  meanCI(sel)=272
+  round 200  acc= 82.01%  cumCO2=   47.20 g  cumkWh=0.2102  cumMB=  6853.6  meanCI(sel)=145
+  done in 361s  final acc=82.01%  CO2=47.20 g  kWh=0.2102  MB=6854  Jain=0.362
+[2/9] E2_greedy seed 0  (elapsed 361s)
+[E2_greedy seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 58.78%  cumCO2=    1.91 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=101
+  round  40  acc= 70.25%  cumCO2=    2.99 g  cumkWh=0.0419  cumMB=  1370.7  meanCI(sel)=40
+  round  60  acc= 73.93%  cumCO2=    4.32 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=149
+  round  80  acc= 76.29%  cumCO2=    5.90 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=126
+  round 100  acc= 78.08%  cumCO2=    7.62 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=90
+  round 120  acc= 77.76%  cumCO2=    9.42 g  cumkWh=0.1255  cumMB=  4112.2  meanCI(sel)=104
+  round 140  acc= 78.86%  cumCO2=   11.28 g  cumkWh=0.1464  cumMB=  4797.5  meanCI(sel)=66
+  round 160  acc= 74.89%  cumCO2=   12.81 g  cumkWh=0.1673  cumMB=  5482.9  meanCI(sel)=92
+  round 180  acc= 80.19%  cumCO2=   15.03 g  cumkWh=0.1882  cumMB=  6168.2  meanCI(sel)=92
+  round 200  acc= 80.72%  cumCO2=   17.49 g  cumkWh=0.2091  cumMB=  6853.6  meanCI(sel)=66
+  done in 334s  final acc=80.72%  CO2=17.49 g  kWh=0.2091  MB=6854  Jain=0.217
+[3/9] E7_fuzzy seed 0  (elapsed 695s)
+[E7_fuzzy seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 55.18%  cumCO2=    1.56 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=125
+  round  40  acc= 69.47%  cumCO2=    3.13 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=48
+  round  60  acc= 71.66%  cumCO2=    4.65 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=157
+  round  80  acc= 76.64%  cumCO2=    6.45 g  cumkWh=0.0836  cumMB=  2741.4  meanCI(sel)=130
+  round 100  acc= 77.67%  cumCO2=    8.18 g  cumkWh=0.1045  cumMB=  3426.8  meanCI(sel)=68
+  round 120  acc= 78.15%  cumCO2=   10.24 g  cumkWh=0.1254  cumMB=  4112.2  meanCI(sel)=67
+  round 140  acc= 77.84%  cumCO2=   11.82 g  cumkWh=0.1463  cumMB=  4797.5  meanCI(sel)=66
+  round 160  acc= 78.08%  cumCO2=   13.17 g  cumkWh=0.1672  cumMB=  5482.9  meanCI(sel)=68
+  round 180  acc= 79.96%  cumCO2=   14.81 g  cumkWh=0.1881  cumMB=  6168.2  meanCI(sel)=72
+  round 200  acc= 81.36%  cumCO2=   16.54 g  cumkWh=0.2090  cumMB=  6853.6  meanCI(sel)=98
+  done in 335s  final acc=81.36%  CO2=16.54 g  kWh=0.2090  MB=6854  Jain=0.225
+[4/9] E8_ea_only seed 0  (elapsed 1030s)
+[E8_ea_only seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 52.39%  cumCO2=    3.37 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=142
+  round  40  acc= 67.95%  cumCO2=    6.22 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=148
+  round  60  acc= 72.44%  cumCO2=   10.66 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=285
+  round  80  acc= 75.75%  cumCO2=   16.05 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=369
+  round 100  acc= 77.07%  cumCO2=   21.80 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=297
+  round 120  acc= 77.60%  cumCO2=   27.78 g  cumkWh=0.1256  cumMB=  4112.2  meanCI(sel)=344
+  round 140  acc= 78.61%  cumCO2=   33.46 g  cumkWh=0.1465  cumMB=  4797.5  meanCI(sel)=231
+  round 160  acc= 79.15%  cumCO2=   38.40 g  cumkWh=0.1674  cumMB=  5482.9  meanCI(sel)=208
+  round 180  acc= 80.28%  cumCO2=   43.24 g  cumkWh=0.1883  cumMB=  6168.2  meanCI(sel)=272
+  round 200  acc= 80.52%  cumCO2=   46.95 g  cumkWh=0.2092  cumMB=  6853.6  meanCI(sel)=145
+  done in 310s  final acc=80.52%  CO2=46.95 g  kWh=0.2092  MB=6854  Jain=0.362
+[5/9] E4_compression seed 0  (elapsed 1339s)
+[E4_compression seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 58.38%  cumCO2=    1.94 g  cumkWh=0.0120  cumMB=   385.5  meanCI(sel)=142
+  round  40  acc= 71.39%  cumCO2=    3.57 g  cumkWh=0.0240  cumMB=   771.0  meanCI(sel)=148
+  round  60  acc= 75.39%  cumCO2=    6.13 g  cumkWh=0.0361  cumMB=  1156.5  meanCI(sel)=285
+  round  80  acc= 76.91%  cumCO2=    9.22 g  cumkWh=0.0481  cumMB=  1542.1  meanCI(sel)=369
+  round 100  acc= 78.38%  cumCO2=   12.54 g  cumkWh=0.0601  cumMB=  1927.6  meanCI(sel)=297
+  round 120  acc= 78.37%  cumCO2=   15.97 g  cumkWh=0.0721  cumMB=  2313.1  meanCI(sel)=344
+  round 140  acc= 79.70%  cumCO2=   19.24 g  cumkWh=0.0842  cumMB=  2698.6  meanCI(sel)=231
+  round 160  acc= 80.39%  cumCO2=   22.08 g  cumkWh=0.0962  cumMB=  3084.1  meanCI(sel)=208
+  round 180  acc= 80.97%  cumCO2=   24.86 g  cumkWh=0.1082  cumMB=  3469.6  meanCI(sel)=272
+  round 200  acc= 81.75%  cumCO2=   26.99 g  cumkWh=0.1202  cumMB=  3855.2  meanCI(sel)=145
+  done in 331s  final acc=81.75%  CO2=26.99 g  kWh=0.1202  MB=3855  Jain=0.362
+[6/9] E3_greedy_ea seed 0  (elapsed 1671s)
+[E3_greedy_ea seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 57.01%  cumCO2=    1.90 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=101
+  round  40  acc= 69.50%  cumCO2=    2.98 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=40
+  round  60  acc= 72.63%  cumCO2=    4.31 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=149
+  round  80  acc= 75.95%  cumCO2=    5.89 g  cumkWh=0.0836  cumMB=  2741.4  meanCI(sel)=126
+  round 100  acc= 77.99%  cumCO2=    7.61 g  cumkWh=0.1045  cumMB=  3426.8  meanCI(sel)=90
+  round 120  acc= 77.73%  cumCO2=    9.40 g  cumkWh=0.1255  cumMB=  4112.2  meanCI(sel)=104
+  round 140  acc= 78.80%  cumCO2=   11.26 g  cumkWh=0.1463  cumMB=  4797.5  meanCI(sel)=66
+  round 160  acc= 74.90%  cumCO2=   12.80 g  cumkWh=0.1672  cumMB=  5482.9  meanCI(sel)=92
+  round 180  acc= 80.38%  cumCO2=   15.01 g  cumkWh=0.1881  cumMB=  6168.2  meanCI(sel)=92
+  round 200  acc= 80.32%  cumCO2=   17.46 g  cumkWh=0.2089  cumMB=  6853.6  meanCI(sel)=66
+  done in 293s  final acc=80.32%  CO2=17.46 g  kWh=0.2089  MB=6854  Jain=0.217
+[7/9] E5_full_greedy seed 0  (elapsed 1964s)
+[E5_full_greedy seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 55.93%  cumCO2=    1.08 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=101
+  round  40  acc= 68.81%  cumCO2=    1.70 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=40
+  round  60  acc= 72.37%  cumCO2=    2.45 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=149
+  round  80  acc= 75.26%  cumCO2=    3.35 g  cumkWh=0.0476  cumMB=  1542.1  meanCI(sel)=126
+  round 100  acc= 77.39%  cumCO2=    4.33 g  cumkWh=0.0595  cumMB=  1927.6  meanCI(sel)=90
+  round 120  acc= 77.27%  cumCO2=    5.35 g  cumkWh=0.0715  cumMB=  2313.1  meanCI(sel)=104
+  round 140  acc= 77.87%  cumCO2=    6.41 g  cumkWh=0.0833  cumMB=  2698.6  meanCI(sel)=66
+  round 160  acc= 74.48%  cumCO2=    7.28 g  cumkWh=0.0952  cumMB=  3084.1  meanCI(sel)=92
+  round 180  acc= 79.97%  cumCO2=    8.54 g  cumkWh=0.1071  cumMB=  3469.6  meanCI(sel)=92
+  round 200  acc= 79.89%  cumCO2=    9.93 g  cumkWh=0.1189  cumMB=  3855.2  meanCI(sel)=66
+  done in 313s  final acc=79.89%  CO2=9.93 g  kWh=0.1189  MB=3855  Jain=0.217
+[8/9] E6_full_fuzzy seed 0  (elapsed 2277s)
+[E6_full_fuzzy seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 48.96%  cumCO2=    0.89 g  cumkWh=0.0118  cumMB=   385.5  meanCI(sel)=125
+  round  40  acc= 67.53%  cumCO2=    1.78 g  cumkWh=0.0237  cumMB=   771.0  meanCI(sel)=48
+  round  60  acc= 70.21%  cumCO2=    2.63 g  cumkWh=0.0356  cumMB=  1156.5  meanCI(sel)=157
+  round  80  acc= 75.41%  cumCO2=    3.66 g  cumkWh=0.0475  cumMB=  1542.1  meanCI(sel)=130
+  round 100  acc= 77.05%  cumCO2=    4.65 g  cumkWh=0.0594  cumMB=  1927.6  meanCI(sel)=68
+  round 120  acc= 77.76%  cumCO2=    5.82 g  cumkWh=0.0713  cumMB=  2313.1  meanCI(sel)=67
+  round 140  acc= 77.40%  cumCO2=    6.71 g  cumkWh=0.0832  cumMB=  2698.6  meanCI(sel)=66
+  round 160  acc= 77.65%  cumCO2=    7.48 g  cumkWh=0.0951  cumMB=  3084.1  meanCI(sel)=68
+  round 180  acc= 79.60%  cumCO2=    8.42 g  cumkWh=0.1070  cumMB=  3469.6  meanCI(sel)=72
+  round 200  acc= 80.79%  cumCO2=    9.40 g  cumkWh=0.1188  cumMB=  3855.2  meanCI(sel)=98
+  done in 328s  final acc=80.79%  CO2=9.40 g  kWh=0.1188  MB=3855  Jain=0.225
+[9/9] E9_fuzzy_comp seed 0  (elapsed 2606s)
+[E9_fuzzy_comp seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 54.31%  cumCO2=    0.89 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=125
+  round  40  acc= 69.35%  cumCO2=    1.79 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=48
+  round  60  acc= 71.43%  cumCO2=    2.65 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=157
+  round  80  acc= 76.32%  cumCO2=    3.68 g  cumkWh=0.0476  cumMB=  1542.1  meanCI(sel)=130
+  round 100  acc= 77.49%  cumCO2=    4.66 g  cumkWh=0.0595  cumMB=  1927.6  meanCI(sel)=68
+  round 120  acc= 77.99%  cumCO2=    5.84 g  cumkWh=0.0715  cumMB=  2313.1  meanCI(sel)=67
+  round 140  acc= 77.57%  cumCO2=    6.74 g  cumkWh=0.0833  cumMB=  2698.6  meanCI(sel)=66
+  round 160  acc= 77.74%  cumCO2=    7.51 g  cumkWh=0.0952  cumMB=  3084.1  meanCI(sel)=68
+  round 180  acc= 79.67%  cumCO2=    8.44 g  cumkWh=0.1072  cumMB=  3469.6  meanCI(sel)=72
+  round 200  acc= 81.05%  cumCO2=    9.43 g  cumkWh=0.1190  cumMB=  3855.2  meanCI(sel)=98
+  done in 321s  final acc=81.05%  CO2=9.43 g  kWh=0.1190  MB=3855  Jain=0.225
+all done in 2927s
+[1/11] E1_fedavg seed 1  (elapsed 0s)
+[E1_fedavg seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 59.30%  cumCO2=    4.63 g  cumkWh=0.0210  cumMB=   685.4  meanCI(sel)=252
+  round  40  acc= 71.27%  cumCO2=    9.94 g  cumkWh=0.0420  cumMB=  1370.7  meanCI(sel)=261
+  round  60  acc= 73.36%  cumCO2=   14.93 g  cumkWh=0.0630  cumMB=  2056.1  meanCI(sel)=259
+  round  80  acc= 77.27%  cumCO2=   19.35 g  cumkWh=0.0840  cumMB=  2741.4  meanCI(sel)=121
+  round 100  acc= 77.67%  cumCO2=   23.32 g  cumkWh=0.1051  cumMB=  3426.8  meanCI(sel)=241
+  round 120  acc= 79.50%  cumCO2=   27.19 g  cumkWh=0.1261  cumMB=  4112.2  meanCI(sel)=160
+  round 140  acc= 78.65%  cumCO2=   30.57 g  cumkWh=0.1471  cumMB=  4797.5  meanCI(sel)=208
+  round 160  acc= 80.85%  cumCO2=   34.02 g  cumkWh=0.1681  cumMB=  5482.9  meanCI(sel)=147
+  round 180  acc= 76.90%  cumCO2=   38.60 g  cumkWh=0.1891  cumMB=  6168.2  meanCI(sel)=226
+  round 200  acc= 81.54%  cumCO2=   43.73 g  cumkWh=0.2101  cumMB=  6853.6  meanCI(sel)=302
+  done in 456s  final acc=81.54%  CO2=43.73 g  kWh=0.2101  MB=6854  Jain=0.353
+[2/11] E2_greedy seed 1  (elapsed 456s)
+[E2_greedy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 54.70%  cumCO2=    2.70 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=88
+  round  40  acc= 68.72%  cumCO2=    4.53 g  cumkWh=0.0419  cumMB=  1370.7  meanCI(sel)=61
+  round  60  acc= 72.81%  cumCO2=    6.00 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=65
+  round  80  acc= 75.35%  cumCO2=    7.33 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=63
+  round 100  acc= 77.54%  cumCO2=    8.67 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=57
+  round 120  acc= 79.19%  cumCO2=    9.91 g  cumkWh=0.1256  cumMB=  4112.2  meanCI(sel)=48
+  round 140  acc= 78.84%  cumCO2=   11.09 g  cumkWh=0.1465  cumMB=  4797.5  meanCI(sel)=50
+  round 160  acc= 79.99%  cumCO2=   12.22 g  cumkWh=0.1674  cumMB=  5482.9  meanCI(sel)=43
+  round 180  acc= 81.34%  cumCO2=   14.22 g  cumkWh=0.1882  cumMB=  6168.2  meanCI(sel)=165
+  round 200  acc= 80.70%  cumCO2=   16.99 g  cumkWh=0.2091  cumMB=  6853.6  meanCI(sel)=152
+  done in 442s  final acc=80.70%  CO2=16.99 g  kWh=0.2091  MB=6854  Jain=0.221
+[3/11] E7_fuzzy seed 1  (elapsed 898s)
+[E7_fuzzy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 50.15%  cumCO2=    2.05 g  cumkWh=0.0208  cumMB=   685.4  meanCI(sel)=92
+  round  40  acc= 67.32%  cumCO2=    4.44 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=61
+  round  60  acc= 71.27%  cumCO2=    6.10 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=65
+  round  80  acc= 75.47%  cumCO2=    7.90 g  cumkWh=0.0836  cumMB=  2741.4  meanCI(sel)=117
+  round 100  acc= 76.15%  cumCO2=    9.73 g  cumkWh=0.1045  cumMB=  3426.8  meanCI(sel)=116
+  round 120  acc= 78.94%  cumCO2=   11.20 g  cumkWh=0.1255  cumMB=  4112.2  meanCI(sel)=62
+  round 140  acc= 80.02%  cumCO2=   12.54 g  cumkWh=0.1463  cumMB=  4797.5  meanCI(sel)=94
+  round 160  acc= 81.00%  cumCO2=   13.41 g  cumkWh=0.1673  cumMB=  5482.9  meanCI(sel)=43
+  round 180  acc= 81.43%  cumCO2=   14.71 g  cumkWh=0.1882  cumMB=  6168.2  meanCI(sel)=54
+  round 200  acc= 80.41%  cumCO2=   16.31 g  cumkWh=0.2091  cumMB=  6853.6  meanCI(sel)=92
+  done in 434s  final acc=80.41%  CO2=16.31 g  kWh=0.2091  MB=6854  Jain=0.242
+[4/11] E8_ea_only seed 1  (elapsed 1332s)
+[E8_ea_only seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 52.00%  cumCO2=    4.61 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=252
+  round  40  acc= 67.33%  cumCO2=    9.90 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=261
+  round  60  acc= 70.67%  cumCO2=   14.86 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=259
+  round  80  acc= 75.73%  cumCO2=   19.25 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=121
+  round 100  acc= 77.01%  cumCO2=   23.20 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=241
+  round 120  acc= 78.15%  cumCO2=   27.05 g  cumkWh=0.1255  cumMB=  4112.2  meanCI(sel)=160
+  round 140  acc= 77.21%  cumCO2=   30.41 g  cumkWh=0.1465  cumMB=  4797.5  meanCI(sel)=208
+  round 160  acc= 78.35%  cumCO2=   33.84 g  cumkWh=0.1674  cumMB=  5482.9  meanCI(sel)=147
+  round 180  acc= 77.39%  cumCO2=   38.40 g  cumkWh=0.1883  cumMB=  6168.2  meanCI(sel)=226
+  round 200  acc= 80.81%  cumCO2=   43.51 g  cumkWh=0.2092  cumMB=  6853.6  meanCI(sel)=302
+  done in 400s  final acc=80.81%  CO2=43.51 g  kWh=0.2092  MB=6854  Jain=0.353
+[5/11] E4_compression seed 1  (elapsed 1732s)
+[E4_compression seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 58.63%  cumCO2=    2.64 g  cumkWh=0.0120  cumMB=   385.5  meanCI(sel)=252
+  round  40  acc= 71.04%  cumCO2=    5.68 g  cumkWh=0.0240  cumMB=   771.0  meanCI(sel)=261
+  round  60  acc= 72.81%  cumCO2=    8.53 g  cumkWh=0.0360  cumMB=  1156.5  meanCI(sel)=259
+  round  80  acc= 77.06%  cumCO2=   11.06 g  cumkWh=0.0480  cumMB=  1542.1  meanCI(sel)=121
+  round 100  acc= 77.57%  cumCO2=   13.33 g  cumkWh=0.0601  cumMB=  1927.6  meanCI(sel)=241
+  round 120  acc= 79.20%  cumCO2=   15.55 g  cumkWh=0.0721  cumMB=  2313.1  meanCI(sel)=160
+  round 140  acc= 78.21%  cumCO2=   17.48 g  cumkWh=0.0841  cumMB=  2698.6  meanCI(sel)=208
+  round 160  acc= 80.53%  cumCO2=   19.45 g  cumkWh=0.0961  cumMB=  3084.1  meanCI(sel)=147
+  round 180  acc= 76.77%  cumCO2=   22.07 g  cumkWh=0.1082  cumMB=  3469.6  meanCI(sel)=226
+  round 200  acc= 81.14%  cumCO2=   25.00 g  cumkWh=0.1201  cumMB=  3855.2  meanCI(sel)=302
+  done in 438s  final acc=81.14%  CO2=25.00 g  kWh=0.1201  MB=3855  Jain=0.353
+[6/11] E3_greedy_ea seed 1  (elapsed 2171s)
+[E3_greedy_ea seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 50.33%  cumCO2=    2.69 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=88
+  round  40  acc= 67.58%  cumCO2=    4.52 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=61
+  round  60  acc= 72.30%  cumCO2=    5.99 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=65
+  round  80  acc= 74.88%  cumCO2=    7.31 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=63
+  round 100  acc= 77.03%  cumCO2=    8.65 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=57
+  round 120  acc= 79.20%  cumCO2=    9.89 g  cumkWh=0.1255  cumMB=  4112.2  meanCI(sel)=48
+  round 140  acc= 79.07%  cumCO2=   11.07 g  cumkWh=0.1464  cumMB=  4797.5  meanCI(sel)=50
+  round 160  acc= 79.91%  cumCO2=   12.20 g  cumkWh=0.1672  cumMB=  5482.9  meanCI(sel)=43
+  round 180  acc= 81.28%  cumCO2=   14.19 g  cumkWh=0.1881  cumMB=  6168.2  meanCI(sel)=165
+  round 200  acc= 80.82%  cumCO2=   16.96 g  cumkWh=0.2089  cumMB=  6853.6  meanCI(sel)=152
+  done in 401s  final acc=80.82%  CO2=16.96 g  kWh=0.2089  MB=6854  Jain=0.221
+[7/11] E5_full_greedy seed 1  (elapsed 2572s)
+[E5_full_greedy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 49.78%  cumCO2=    1.53 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=88
+  round  40  acc= 66.49%  cumCO2=    2.57 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=61
+  round  60  acc= 71.74%  cumCO2=    3.40 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=65
+  round  80  acc= 74.55%  cumCO2=    4.16 g  cumkWh=0.0477  cumMB=  1542.1  meanCI(sel)=63
+  round 100  acc= 76.41%  cumCO2=    4.92 g  cumkWh=0.0596  cumMB=  1927.6  meanCI(sel)=57
+  round 120  acc= 78.67%  cumCO2=    5.63 g  cumkWh=0.0715  cumMB=  2313.1  meanCI(sel)=48
+  round 140  acc= 78.78%  cumCO2=    6.30 g  cumkWh=0.0834  cumMB=  2698.6  meanCI(sel)=50
+  round 160  acc= 79.84%  cumCO2=    6.93 g  cumkWh=0.0952  cumMB=  3084.1  meanCI(sel)=43
+  round 180  acc= 81.04%  cumCO2=    8.07 g  cumkWh=0.1071  cumMB=  3469.6  meanCI(sel)=165
+  round 200  acc= 80.52%  cumCO2=    9.64 g  cumkWh=0.1189  cumMB=  3855.2  meanCI(sel)=152
+  done in 409s  final acc=80.52%  CO2=9.64 g  kWh=0.1189  MB=3855  Jain=0.221
+[8/11] E6_full_fuzzy seed 1  (elapsed 2981s)
+[E6_full_fuzzy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 45.73%  cumCO2=    1.16 g  cumkWh=0.0118  cumMB=   385.5  meanCI(sel)=92
+  round  40  acc= 64.53%  cumCO2=    2.52 g  cumkWh=0.0237  cumMB=   771.0  meanCI(sel)=61
+  round  60  acc= 69.61%  cumCO2=    3.46 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=65
+  round  80  acc= 74.42%  cumCO2=    4.48 g  cumkWh=0.0475  cumMB=  1542.1  meanCI(sel)=117
+  round 100  acc= 75.18%  cumCO2=    5.52 g  cumkWh=0.0594  cumMB=  1927.6  meanCI(sel)=116
+  round 120  acc= 77.91%  cumCO2=    6.36 g  cumkWh=0.0713  cumMB=  2313.1  meanCI(sel)=62
+  round 140  acc= 79.19%  cumCO2=    7.12 g  cumkWh=0.0832  cumMB=  2698.6  meanCI(sel)=94
+  round 160  acc= 80.08%  cumCO2=    7.61 g  cumkWh=0.0951  cumMB=  3084.1  meanCI(sel)=43
+  round 180  acc= 80.73%  cumCO2=    8.35 g  cumkWh=0.1070  cumMB=  3469.6  meanCI(sel)=54
+  round 200  acc= 79.79%  cumCO2=    9.26 g  cumkWh=0.1189  cumMB=  3855.2  meanCI(sel)=92
+  done in 431s  final acc=79.79%  CO2=9.26 g  kWh=0.1189  MB=3855  Jain=0.242
+[9/11] E9_fuzzy_comp seed 1  (elapsed 3412s)
+[E9_fuzzy_comp seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 50.18%  cumCO2=    1.17 g  cumkWh=0.0118  cumMB=   385.5  meanCI(sel)=92
+  round  40  acc= 66.53%  cumCO2=    2.53 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=61
+  round  60  acc= 70.73%  cumCO2=    3.48 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=65
+  round  80  acc= 74.83%  cumCO2=    4.50 g  cumkWh=0.0477  cumMB=  1542.1  meanCI(sel)=117
+  round 100  acc= 75.56%  cumCO2=    5.54 g  cumkWh=0.0596  cumMB=  1927.6  meanCI(sel)=116
+  round 120  acc= 78.62%  cumCO2=    6.38 g  cumkWh=0.0715  cumMB=  2313.1  meanCI(sel)=62
+  round 140  acc= 79.76%  cumCO2=    7.14 g  cumkWh=0.0834  cumMB=  2698.6  meanCI(sel)=94
+  round 160  acc= 80.47%  cumCO2=    7.64 g  cumkWh=0.0953  cumMB=  3084.1  meanCI(sel)=43
+  round 180  acc= 81.09%  cumCO2=    8.38 g  cumkWh=0.1072  cumMB=  3469.6  meanCI(sel)=54
+  round 200  acc= 80.35%  cumCO2=    9.29 g  cumkWh=0.1191  cumMB=  3855.2  meanCI(sel)=92
+  done in 437s  final acc=80.35%  CO2=9.29 g  kWh=0.1191  MB=3855  Jain=0.242
+[10/11] E10_ga_fuzzy seed 1  (elapsed 3849s)
+[E10_ga_fuzzy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 53.48%  cumCO2=    1.61 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=97
+  round  40  acc= 67.50%  cumCO2=    3.90 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=122
+  round  60  acc= 73.49%  cumCO2=    6.90 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=139
+  round  80  acc= 75.33%  cumCO2=   10.44 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=123
+  round 100  acc= 77.00%  cumCO2=   13.48 g  cumkWh=0.1048  cumMB=  3426.8  meanCI(sel)=82
+  round 120  acc= 78.95%  cumCO2=   16.46 g  cumkWh=0.1257  cumMB=  4112.2  meanCI(sel)=190
+  round 140  acc= 80.13%  cumCO2=   19.44 g  cumkWh=0.1466  cumMB=  4797.5  meanCI(sel)=109
+  round 160  acc= 80.52%  cumCO2=   22.22 g  cumkWh=0.1675  cumMB=  5482.9  meanCI(sel)=192
+  round 180  acc= 81.35%  cumCO2=   24.10 g  cumkWh=0.1885  cumMB=  6168.2  meanCI(sel)=145
+[1/33] skip E1_fedavg seed 0 (done)
+[2/33] skip E2_greedy seed 0 (done)
+[3/33] skip E7_fuzzy seed 0 (done)
+[4/33] skip E8_ea_only seed 0 (done)
+[5/33] skip E4_compression seed 0 (done)
+[6/33] skip E3_greedy_ea seed 0 (done)
+[7/33] skip E5_full_greedy seed 0 (done)
+[8/33] skip E6_full_fuzzy seed 0 (done)
+[9/33] skip E9_fuzzy_comp seed 0 (done)
+[10/33] E10_ga_fuzzy seed 0  (elapsed 0s)
+[E10_ga_fuzzy seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 56.62%  cumCO2=    1.76 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=86
+  round  40  acc= 69.26%  cumCO2=    3.84 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=160
+  round  60  acc= 74.38%  cumCO2=    6.14 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=153
+  round  80  acc= 76.25%  cumCO2=   10.18 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=247
+  round 100  acc= 77.63%  cumCO2=   14.68 g  cumkWh=0.1047  cumMB=  3426.8  meanCI(sel)=307
+  round 120  acc= 77.94%  cumCO2=   19.07 g  cumkWh=0.1257  cumMB=  4112.2  meanCI(sel)=82
+  round 140  acc= 80.19%  cumCO2=   22.95 g  cumkWh=0.1467  cumMB=  4797.5  meanCI(sel)=100
+  round 160  acc= 79.07%  cumCO2=   25.88 g  cumkWh=0.1677  cumMB=  5482.9  meanCI(sel)=230
+  round 180  acc= 79.10%  cumCO2=   28.76 g  cumkWh=0.1886  cumMB=  6168.2  meanCI(sel)=186
+  round 200  acc= 81.15%  cumCO2=   31.99 g  cumkWh=0.2095  cumMB=  6853.6  meanCI(sel)=147
+  done in 429s  final acc=81.15%  CO2=31.99 g  kWh=0.2095  MB=6854  Jain=0.409
+[11/33] E11_ga_fuzzy_comp seed 0  (elapsed 429s)
+[E11_ga_fuzzy_comp seed=0] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-02-29 00:00:00+00:00  init acc=1.80%
+  round  20  acc= 55.14%  cumCO2=    1.00 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=86
+  round  40  acc= 68.65%  cumCO2=    2.19 g  cumkWh=0.0239  cumMB=   771.0  meanCI(sel)=160
+  round  60  acc= 74.15%  cumCO2=    3.49 g  cumkWh=0.0358  cumMB=  1156.5  meanCI(sel)=153
+  round  80  acc= 75.66%  cumCO2=    5.79 g  cumkWh=0.0478  cumMB=  1542.1  meanCI(sel)=247
+  round 100  acc= 77.23%  cumCO2=    8.37 g  cumkWh=0.0597  cumMB=  1927.6  meanCI(sel)=307
+  round 120  acc= 77.70%  cumCO2=   10.87 g  cumkWh=0.0717  cumMB=  2313.1  meanCI(sel)=82
+  round 140  acc= 80.03%  cumCO2=   13.10 g  cumkWh=0.0837  cumMB=  2698.6  meanCI(sel)=100
+  round 160  acc= 78.97%  cumCO2=   14.78 g  cumkWh=0.0957  cumMB=  3084.1  meanCI(sel)=230
+  round 180  acc= 78.75%  cumCO2=   16.41 g  cumkWh=0.1076  cumMB=  3469.6  meanCI(sel)=186
+  round 200  acc= 80.81%  cumCO2=   18.26 g  cumkWh=0.1195  cumMB=  3855.2  meanCI(sel)=147
+  done in 432s  final acc=80.81%  CO2=18.26 g  kWh=0.1195  MB=3855  Jain=0.410
+[12/33] skip E1_fedavg seed 1 (done)
+[13/33] skip E2_greedy seed 1 (done)
+[14/33] skip E7_fuzzy seed 1 (done)
+[15/33] skip E8_ea_only seed 1 (done)
+[16/33] skip E4_compression seed 1 (done)
+[17/33] skip E3_greedy_ea seed 1 (done)
+[18/33] skip E5_full_greedy seed 1 (done)
+[19/33] skip E6_full_fuzzy seed 1 (done)
+[20/33] skip E9_fuzzy_comp seed 1 (done)
+[21/33] E10_ga_fuzzy seed 1  (elapsed 861s)
+[E10_ga_fuzzy seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 53.48%  cumCO2=    1.61 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=97
+  round  40  acc= 67.50%  cumCO2=    3.90 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=122
+  round  60  acc= 73.49%  cumCO2=    6.90 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=139
+  round  80  acc= 75.33%  cumCO2=   10.44 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=123
+  round 100  acc= 77.00%  cumCO2=   13.48 g  cumkWh=0.1048  cumMB=  3426.8  meanCI(sel)=82
+  round 120  acc= 78.95%  cumCO2=   16.46 g  cumkWh=0.1257  cumMB=  4112.2  meanCI(sel)=190
+  round 140  acc= 80.13%  cumCO2=   19.44 g  cumkWh=0.1466  cumMB=  4797.5  meanCI(sel)=109
+  round 160  acc= 80.52%  cumCO2=   22.22 g  cumkWh=0.1675  cumMB=  5482.9  meanCI(sel)=192
+  round 180  acc= 81.35%  cumCO2=   24.10 g  cumkWh=0.1885  cumMB=  6168.2  meanCI(sel)=145
+  round 200  acc= 80.85%  cumCO2=   26.47 g  cumkWh=0.2094  cumMB=  6853.6  meanCI(sel)=141
+  done in 432s  final acc=80.85%  CO2=26.47 g  kWh=0.2094  MB=6854  Jain=0.391
+[22/33] E11_ga_fuzzy_comp seed 1  (elapsed 1293s)
+[E11_ga_fuzzy_comp seed=1] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-06-08 00:00:00+00:00  init acc=0.73%
+  round  20  acc= 53.21%  cumCO2=    0.91 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=97
+  round  40  acc= 67.02%  cumCO2=    2.22 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=122
+  round  60  acc= 73.11%  cumCO2=    3.93 g  cumkWh=0.0358  cumMB=  1156.5  meanCI(sel)=139
+  round  80  acc= 74.73%  cumCO2=    5.96 g  cumkWh=0.0478  cumMB=  1542.1  meanCI(sel)=123
+  round 100  acc= 76.56%  cumCO2=    7.69 g  cumkWh=0.0598  cumMB=  1927.6  meanCI(sel)=82
+  round 120  acc= 78.71%  cumCO2=    9.40 g  cumkWh=0.0717  cumMB=  2313.1  meanCI(sel)=190
+  round 140  acc= 79.66%  cumCO2=   11.09 g  cumkWh=0.0836  cumMB=  2698.6  meanCI(sel)=109
+  round 160  acc= 80.38%  cumCO2=   12.68 g  cumkWh=0.0955  cumMB=  3084.1  meanCI(sel)=192
+  round 180  acc= 81.25%  cumCO2=   13.75 g  cumkWh=0.1075  cumMB=  3469.6  meanCI(sel)=145
+  round 200  acc= 80.64%  cumCO2=   15.10 g  cumkWh=0.1195  cumMB=  3855.2  meanCI(sel)=141
+  done in 450s  final acc=80.64%  CO2=15.10 g  kWh=0.1195  MB=3855  Jain=0.391
+[23/33] E1_fedavg seed 2  (elapsed 1744s)
+[E1_fedavg seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 61.58%  cumCO2=    6.60 g  cumkWh=0.0210  cumMB=   685.4  meanCI(sel)=342
+  round  40  acc= 70.87%  cumCO2=   13.69 g  cumkWh=0.0421  cumMB=  1370.7  meanCI(sel)=370
+  round  60  acc= 74.66%  cumCO2=   19.97 g  cumkWh=0.0631  cumMB=  2056.1  meanCI(sel)=333
+  round  80  acc= 77.87%  cumCO2=   25.65 g  cumkWh=0.0841  cumMB=  2741.4  meanCI(sel)=331
+  round 100  acc= 78.83%  cumCO2=   32.17 g  cumkWh=0.1051  cumMB=  3426.8  meanCI(sel)=402
+  round 120  acc= 79.75%  cumCO2=   37.71 g  cumkWh=0.1261  cumMB=  4112.2  meanCI(sel)=197
+  round 140  acc= 80.90%  cumCO2=   43.63 g  cumkWh=0.1472  cumMB=  4797.5  meanCI(sel)=286
+  round 160  acc= 81.54%  cumCO2=   50.43 g  cumkWh=0.1682  cumMB=  5482.9  meanCI(sel)=340
+  round 180  acc= 81.36%  cumCO2=   56.27 g  cumkWh=0.1892  cumMB=  6168.2  meanCI(sel)=292
+  round 200  acc= 80.12%  cumCO2=   61.15 g  cumkWh=0.2102  cumMB=  6853.6  meanCI(sel)=251
+  done in 439s  final acc=80.12%  CO2=61.15 g  kWh=0.2102  MB=6854  Jain=0.361
+[24/33] E2_greedy seed 2  (elapsed 2183s)
+[E2_greedy seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 55.51%  cumCO2=    4.19 g  cumkWh=0.0210  cumMB=   685.4  meanCI(sel)=104
+  round  40  acc= 70.52%  cumCO2=    6.66 g  cumkWh=0.0419  cumMB=  1370.7  meanCI(sel)=101
+  round  60  acc= 75.61%  cumCO2=    8.50 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=78
+  round  80  acc= 77.63%  cumCO2=   10.28 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=83
+  round 100  acc= 77.52%  cumCO2=   12.10 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=104
+  round 120  acc= 78.63%  cumCO2=   14.05 g  cumkWh=0.1254  cumMB=  4112.2  meanCI(sel)=82
+  round 140  acc= 79.61%  cumCO2=   16.40 g  cumkWh=0.1463  cumMB=  4797.5  meanCI(sel)=153
+  round 160  acc= 80.84%  cumCO2=   19.20 g  cumkWh=0.1672  cumMB=  5482.9  meanCI(sel)=192
+  round 180  acc= 81.39%  cumCO2=   22.26 g  cumkWh=0.1881  cumMB=  6168.2  meanCI(sel)=84
+  round 200  acc= 81.73%  cumCO2=   25.16 g  cumkWh=0.2089  cumMB=  6853.6  meanCI(sel)=177
+  done in 427s  final acc=81.73%  CO2=25.16 g  kWh=0.2089  MB=6854  Jain=0.214
+[25/33] E7_fuzzy seed 2  (elapsed 2610s)
+[E7_fuzzy seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 54.64%  cumCO2=    3.12 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=110
+  round  40  acc= 68.78%  cumCO2=    6.71 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=168
+  round  60  acc= 74.91%  cumCO2=    8.83 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=78
+  round  80  acc= 75.19%  cumCO2=   10.79 g  cumkWh=0.0836  cumMB=  2741.4  meanCI(sel)=83
+  round 100  acc= 77.24%  cumCO2=   12.91 g  cumkWh=0.1045  cumMB=  3426.8  meanCI(sel)=82
+  round 120  acc= 77.23%  cumCO2=   14.80 g  cumkWh=0.1254  cumMB=  4112.2  meanCI(sel)=82
+  round 140  acc= 80.20%  cumCO2=   16.82 g  cumkWh=0.1463  cumMB=  4797.5  meanCI(sel)=93
+  round 160  acc= 80.28%  cumCO2=   18.90 g  cumkWh=0.1672  cumMB=  5482.9  meanCI(sel)=109
+  round 180  acc= 80.82%  cumCO2=   20.96 g  cumkWh=0.1881  cumMB=  6168.2  meanCI(sel)=84
+  round 200  acc= 80.32%  cumCO2=   22.90 g  cumkWh=0.2090  cumMB=  6853.6  meanCI(sel)=85
+  done in 413s  final acc=80.32%  CO2=22.90 g  kWh=0.2090  MB=6854  Jain=0.215
+[26/33] E8_ea_only seed 2  (elapsed 3024s)
+[E8_ea_only seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 54.74%  cumCO2=    6.57 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=342
+  round  40  acc= 66.59%  cumCO2=   13.61 g  cumkWh=0.0419  cumMB=  1370.7  meanCI(sel)=370
+  round  60  acc= 71.31%  cumCO2=   19.86 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=333
+  round  80  acc= 76.48%  cumCO2=   25.50 g  cumkWh=0.0837  cumMB=  2741.4  meanCI(sel)=331
+  round 100  acc= 77.69%  cumCO2=   31.99 g  cumkWh=0.1046  cumMB=  3426.8  meanCI(sel)=402
+  round 120  acc= 78.49%  cumCO2=   37.50 g  cumkWh=0.1256  cumMB=  4112.2  meanCI(sel)=197
+  round 140  acc= 79.18%  cumCO2=   43.40 g  cumkWh=0.1465  cumMB=  4797.5  meanCI(sel)=286
+  round 160  acc= 79.95%  cumCO2=   50.15 g  cumkWh=0.1674  cumMB=  5482.9  meanCI(sel)=340
+  round 180  acc= 80.87%  cumCO2=   55.97 g  cumkWh=0.1883  cumMB=  6168.2  meanCI(sel)=292
+  round 200  acc= 79.68%  cumCO2=   60.82 g  cumkWh=0.2093  cumMB=  6853.6  meanCI(sel)=251
+  done in 393s  final acc=79.68%  CO2=60.82 g  kWh=0.2093  MB=6854  Jain=0.361
+[27/33] E4_compression seed 2  (elapsed 3417s)
+[E4_compression seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 60.47%  cumCO2=    3.78 g  cumkWh=0.0120  cumMB=   385.5  meanCI(sel)=342
+  round  40  acc= 70.38%  cumCO2=    7.84 g  cumkWh=0.0241  cumMB=   771.0  meanCI(sel)=370
+  round  60  acc= 74.31%  cumCO2=   11.43 g  cumkWh=0.0361  cumMB=  1156.5  meanCI(sel)=333
+  round  80  acc= 77.35%  cumCO2=   14.68 g  cumkWh=0.0481  cumMB=  1542.1  meanCI(sel)=331
+  round 100  acc= 78.60%  cumCO2=   18.41 g  cumkWh=0.0601  cumMB=  1927.6  meanCI(sel)=402
+  round 120  acc= 79.36%  cumCO2=   21.58 g  cumkWh=0.0721  cumMB=  2313.1  meanCI(sel)=197
+  round 140  acc= 80.62%  cumCO2=   24.97 g  cumkWh=0.0842  cumMB=  2698.6  meanCI(sel)=286
+  round 160  acc= 81.33%  cumCO2=   28.86 g  cumkWh=0.0962  cumMB=  3084.1  meanCI(sel)=340
+  round 180  acc= 81.03%  cumCO2=   32.20 g  cumkWh=0.1082  cumMB=  3469.6  meanCI(sel)=292
+  round 200  acc= 79.89%  cumCO2=   34.98 g  cumkWh=0.1202  cumMB=  3855.2  meanCI(sel)=251
+  done in 451s  final acc=79.89%  CO2=34.98 g  kWh=0.1202  MB=3855  Jain=0.361
+[28/33] E3_greedy_ea seed 2  (elapsed 3868s)
+[E3_greedy_ea seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 51.91%  cumCO2=    4.18 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=104
+  round  40  acc= 68.96%  cumCO2=    6.64 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=101
+  round  60  acc= 74.56%  cumCO2=    8.48 g  cumkWh=0.0627  cumMB=  2056.1  meanCI(sel)=78
+  round  80  acc= 76.91%  cumCO2=   10.26 g  cumkWh=0.0836  cumMB=  2741.4  meanCI(sel)=83
+  round 100  acc= 76.88%  cumCO2=   12.08 g  cumkWh=0.1045  cumMB=  3426.8  meanCI(sel)=104
+  round 120  acc= 78.44%  cumCO2=   14.03 g  cumkWh=0.1253  cumMB=  4112.2  meanCI(sel)=82
+  round 140  acc= 78.73%  cumCO2=   16.37 g  cumkWh=0.1462  cumMB=  4797.5  meanCI(sel)=153
+  round 160  acc= 80.47%  cumCO2=   19.17 g  cumkWh=0.1671  cumMB=  5482.9  meanCI(sel)=192
+  round 180  acc= 81.00%  cumCO2=   22.22 g  cumkWh=0.1879  cumMB=  6168.2  meanCI(sel)=84
+  round 200  acc= 81.81%  cumCO2=   25.10 g  cumkWh=0.2087  cumMB=  6853.6  meanCI(sel)=177
+  done in 415s  final acc=81.81%  CO2=25.10 g  kWh=0.2087  MB=6854  Jain=0.214
+[29/33] E5_full_greedy seed 2  (elapsed 4283s)
+[E5_full_greedy seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 50.86%  cumCO2=    2.38 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=104
+  round  40  acc= 68.54%  cumCO2=    3.78 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=101
+  round  60  acc= 73.71%  cumCO2=    4.82 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=78
+  round  80  acc= 76.53%  cumCO2=    5.84 g  cumkWh=0.0476  cumMB=  1542.1  meanCI(sel)=83
+  round 100  acc= 76.42%  cumCO2=    6.87 g  cumkWh=0.0595  cumMB=  1927.6  meanCI(sel)=104
+  round 120  acc= 78.09%  cumCO2=    7.98 g  cumkWh=0.0714  cumMB=  2313.1  meanCI(sel)=82
+  round 140  acc= 78.33%  cumCO2=    9.32 g  cumkWh=0.0832  cumMB=  2698.6  meanCI(sel)=153
+  round 160  acc= 80.29%  cumCO2=   10.91 g  cumkWh=0.0951  cumMB=  3084.1  meanCI(sel)=192
+  round 180  acc= 80.87%  cumCO2=   12.64 g  cumkWh=0.1069  cumMB=  3469.6  meanCI(sel)=84
+  round 200  acc= 81.60%  cumCO2=   14.28 g  cumkWh=0.1188  cumMB=  3855.2  meanCI(sel)=177
+  done in 434s  final acc=81.60%  CO2=14.28 g  kWh=0.1188  MB=3855  Jain=0.214
+[30/33] E6_full_fuzzy seed 2  (elapsed 4717s)
+[E6_full_fuzzy seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 51.15%  cumCO2=    1.77 g  cumkWh=0.0118  cumMB=   385.5  meanCI(sel)=110
+  round  40  acc= 67.51%  cumCO2=    3.81 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=168
+  round  60  acc= 73.34%  cumCO2=    5.01 g  cumkWh=0.0356  cumMB=  1156.5  meanCI(sel)=78
+  round  80  acc= 74.07%  cumCO2=    6.13 g  cumkWh=0.0475  cumMB=  1542.1  meanCI(sel)=83
+  round 100  acc= 76.54%  cumCO2=    7.33 g  cumkWh=0.0594  cumMB=  1927.6  meanCI(sel)=82
+  round 120  acc= 76.47%  cumCO2=    8.40 g  cumkWh=0.0713  cumMB=  2313.1  meanCI(sel)=82
+  round 140  acc= 79.67%  cumCO2=    9.55 g  cumkWh=0.0832  cumMB=  2698.6  meanCI(sel)=93
+  round 160  acc= 79.69%  cumCO2=   10.74 g  cumkWh=0.0950  cumMB=  3084.1  meanCI(sel)=109
+  round 180  acc= 80.19%  cumCO2=   11.91 g  cumkWh=0.1069  cumMB=  3469.6  meanCI(sel)=84
+  round 200  acc= 80.22%  cumCO2=   13.01 g  cumkWh=0.1188  cumMB=  3855.2  meanCI(sel)=85
+  done in 434s  final acc=80.22%  CO2=13.01 g  kWh=0.1188  MB=3855  Jain=0.215
+[31/33] E9_fuzzy_comp seed 2  (elapsed 5151s)
+[E9_fuzzy_comp seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 54.45%  cumCO2=    1.78 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=110
+  round  40  acc= 68.41%  cumCO2=    3.83 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=168
+  round  60  acc= 74.35%  cumCO2=    5.04 g  cumkWh=0.0357  cumMB=  1156.5  meanCI(sel)=78
+  round  80  acc= 74.74%  cumCO2=    6.15 g  cumkWh=0.0476  cumMB=  1542.1  meanCI(sel)=83
+  round 100  acc= 77.09%  cumCO2=    7.36 g  cumkWh=0.0595  cumMB=  1927.6  meanCI(sel)=82
+  round 120  acc= 76.78%  cumCO2=    8.43 g  cumkWh=0.0714  cumMB=  2313.1  meanCI(sel)=82
+  round 140  acc= 80.06%  cumCO2=    9.59 g  cumkWh=0.0833  cumMB=  2698.6  meanCI(sel)=93
+  round 160  acc= 80.13%  cumCO2=   10.77 g  cumkWh=0.0952  cumMB=  3084.1  meanCI(sel)=109
+  round 180  acc= 80.56%  cumCO2=   11.95 g  cumkWh=0.1071  cumMB=  3469.6  meanCI(sel)=84
+  round 200  acc= 80.34%  cumCO2=   13.05 g  cumkWh=0.1190  cumMB=  3855.2  meanCI(sel)=85
+  done in 453s  final acc=80.34%  CO2=13.05 g  kWh=0.1190  MB=3855  Jain=0.215
+[32/33] E10_ga_fuzzy seed 2  (elapsed 5605s)
+[E10_ga_fuzzy seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 54.91%  cumCO2=    2.20 g  cumkWh=0.0209  cumMB=   685.4  meanCI(sel)=113
+  round  40  acc= 69.62%  cumCO2=    5.06 g  cumkWh=0.0418  cumMB=  1370.7  meanCI(sel)=149
+  round  60  acc= 74.48%  cumCO2=    8.81 g  cumkWh=0.0628  cumMB=  2056.1  meanCI(sel)=119
+  round  80  acc= 77.28%  cumCO2=   13.75 g  cumkWh=0.0838  cumMB=  2741.4  meanCI(sel)=381
+  round 100  acc= 78.44%  cumCO2=   18.38 g  cumkWh=0.1047  cumMB=  3426.8  meanCI(sel)=240
+  round 120  acc= 79.26%  cumCO2=   22.77 g  cumkWh=0.1257  cumMB=  4112.2  meanCI(sel)=120
+  round 140  acc= 76.07%  cumCO2=   26.71 g  cumkWh=0.1467  cumMB=  4797.5  meanCI(sel)=196
+  round 160  acc= 80.14%  cumCO2=   30.48 g  cumkWh=0.1677  cumMB=  5482.9  meanCI(sel)=351
+  round 180  acc= 81.50%  cumCO2=   33.68 g  cumkWh=0.1887  cumMB=  6168.2  meanCI(sel)=175
+  round 200  acc= 81.39%  cumCO2=   36.46 g  cumkWh=0.2096  cumMB=  6853.6  meanCI(sel)=156
+  done in 429s  final acc=81.39%  CO2=36.46 g  kWh=0.2096  MB=6854  Jain=0.362
+[33/33] E11_ga_fuzzy_comp seed 2  (elapsed 6034s)
+[E11_ga_fuzzy_comp seed=2] params=428,350 (1.71 MB), clients=3597, K=10, rounds=200, start=2020-11-26 00:00:00+00:00  init acc=1.79%
+  round  20  acc= 54.92%  cumCO2=    1.25 g  cumkWh=0.0119  cumMB=   385.5  meanCI(sel)=113
+  round  40  acc= 68.77%  cumCO2=    2.88 g  cumkWh=0.0238  cumMB=   771.0  meanCI(sel)=149
+  round  60  acc= 74.21%  cumCO2=    5.03 g  cumkWh=0.0358  cumMB=  1156.5  meanCI(sel)=119
+  round  80  acc= 76.96%  cumCO2=    7.86 g  cumkWh=0.0478  cumMB=  1542.1  meanCI(sel)=381
+  round 100  acc= 78.00%  cumCO2=   10.50 g  cumkWh=0.0598  cumMB=  1927.6  meanCI(sel)=240
+  round 120  acc= 78.93%  cumCO2=   13.00 g  cumkWh=0.0717  cumMB=  2313.1  meanCI(sel)=120
+  round 140  acc= 75.64%  cumCO2=   15.25 g  cumkWh=0.0837  cumMB=  2698.6  meanCI(sel)=196
+  round 160  acc= 80.06%  cumCO2=   17.41 g  cumkWh=0.0957  cumMB=  3084.1  meanCI(sel)=351
+  round 180  acc= 81.18%  cumCO2=   19.26 g  cumkWh=0.1077  cumMB=  3469.6  meanCI(sel)=175
+  round 200  acc= 81.08%  cumCO2=   20.84 g  cumkWh=0.1196  cumMB=  3855.2  meanCI(sel)=156
+  done in 441s  final acc=81.08%  CO2=20.84 g  kWh=0.1196  MB=3855  Jain=0.362
+all done in 6475s

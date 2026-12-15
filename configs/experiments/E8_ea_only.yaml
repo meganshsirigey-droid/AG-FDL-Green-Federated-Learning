@@ -1,0 +1,5 @@
+# Energy-adaptive aggregation only (random selection)
+name: E8_ea_only
+scheduler: {name: random}
+aggregation: {name: energy_adaptive}
+compression: {method: none}

@@ -1,0 +1,5 @@
+# Compression only (FedAvg + top-k 10% with int8 values and error feedback)
+name: E4_compression
+scheduler: {name: random}
+aggregation: {name: fedavg}
+compression: {method: topk_int8}

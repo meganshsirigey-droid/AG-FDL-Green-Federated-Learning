@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{FEMNIST results (3,597 writers, 100 online and 10 selected per round, 200 rounds; test set, mean $\pm$ std over 3 seeds).}
+\label{tab:femnist}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Configuration & Accuracy (\%) & $\Delta$acc & Energy (kWh) & \cotwo{} (g) & $\Delta$\cotwo{} & Comm.\ (MB) & Mean CI & Jain \\
+\midrule
+FedAvg (baseline) & 80.87 $\pm$ 0.70 & 0.00 & 0.2101 & 50.69 $\pm$ 9.22 & 0.0\% & 6,854 & 241 & 0.36 \\
+\midrule
+Fuzzy scheduling & 80.87 $\pm$ 0.22 & -0.00 & 0.2090 & 18.58 $\pm$ 3.74 & -63.3\% & 6,854 & 89 & 0.23 \\
+GA-fuzzy scheduling & 80.96 $\pm$ 0.44 & +0.09 & 0.2095 & 31.64 $\pm$ 5.01 & -37.6\% & 6,854 & 151 & 0.39 \\
+Greedy scheduling & 80.81 $\pm$ 0.43 & -0.06 & 0.2090 & 19.88 $\pm$ 4.58 & -60.8\% & 6,854 & 95 & 0.22 \\
+Energy-adaptive aggr. & 80.14 $\pm$ 0.41 & -0.72 & 0.2092 & 50.42 $\pm$ 9.16 & -0.5\% & 6,854 & 241 & 0.36 \\
+\midrule
+Compression & 80.58 $\pm$ 0.70 & -0.29 & 0.1202 & 28.99 $\pm$ 5.28 & -42.8\% & 3,855 & 241 & 0.36 \\
+Greedy + energy-adaptive & 80.61 $\pm$ 0.29 & -0.26 & 0.2089 & 19.84 $\pm$ 4.57 & -60.9\% & 6,854 & 95 & 0.22 \\
+Full AG-FDL (greedy) & 80.32 $\pm$ 0.41 & -0.55 & 0.1189 & 11.28 $\pm$ 2.60 & -77.7\% & 3,855 & 95 & 0.22 \\
+Full AG-FDL (fuzzy) & 80.39 $\pm$ 0.07 & -0.48 & 0.1188 & 10.55 $\pm$ 2.13 & -79.2\% & 3,855 & 89 & 0.23 \\
+\textbf{Fuzzy + compression} & 80.66 $\pm$ 0.18 & -0.21 & 0.1191 & 10.59 $\pm$ 2.13 & -79.1\% & 3,855 & 89 & 0.23 \\
+\textbf{GA-fuzzy + compression} & 80.66 $\pm$ 0.45 & -0.20 & 0.1195 & 18.07 $\pm$ 2.87 & -64.4\% & 3,855 & 151 & 0.39 \\
+\bottomrule
+\end{tabular}
+\end{table*}
